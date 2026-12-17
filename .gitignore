@@ -5,3 +5,5 @@ node_modules/
 .DS_Store
 *.polish-new.md
 .design/
+__pycache__/
+.pytest_cache/

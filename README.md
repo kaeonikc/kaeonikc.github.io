@@ -70,3 +70,7 @@ Lists show every language: a page without a translation in the visitor's languag
 | Publications `/publications/` | The publications section of the same `data/cv.json` (★ = `highlight` in mycv) | `cv sync` / `cv add-pub` in mycv, then the same `cv build --site …` |
 
 `cv build --site` also installs `layouts/cv/list.html` (its own web template). That file is harmless: the theme's `cv/section.html` takes priority, so the CV page always uses the site's style. Only the website PDFs (no references, no private data) are copied; the full CV stays hidden until a visitor clicks "Show full CV".
+
+## Writing workflow: `kb` (Plan 2)
+
+`tools/kb/` is the command-line tool for notes: `kb grab` (copy a Gemini / AI Mode answer) → `kb polish` (Claude drafts a checked-style note) → edit → `kb publish`. Install with `lns deploy` in `tools/kb`; see `tools/kb/README.md`.

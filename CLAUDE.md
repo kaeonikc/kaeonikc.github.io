@@ -20,6 +20,11 @@ Hugo site for kaeonikc.github.io with the in-repo theme `themes/acad`. Specs: `.
 - Search: Pagefind indexes only `<article data-pagefind-body>` (single pages); exclusions in `pagefind.yml`; UI in `layouts/search/page.html` + `assets/js/search.js`. Comments: `_partials/comments.html` (giscus, off until `params.giscus.categoryId`). Stats: GoatCounter in `head.html` (production only, off until `params.goatcounter`).
 - KaTeX: math is rendered by Hugo (`transform.ToMath`) with `katex-` prefixed classes; `static/katex/katex.min.css` has been patched to match. If KaTeX CSS is updated, re-apply the `.accent/.base/.sizing/.strut/.tag → .katex-*` renaming.
 
+## kb tool (tools/kb)
+- Python package `kbtool/` run by the uv script `tools/kb/kb` (deployed with `lns deploy`). Tests: `tools/kb/tests` (throwaway site, fake AI, temp git remote); never point tests at the real site.
+- Raw chats live in the private inbox outside the repo; never copy them into `content/`.
+- `kb polish`/`translate` call `claude -p` with `tools/kb/prompts/*.md`; they never overwrite an existing note.
+
 ## Scope and safety
 - Design work may change only `themes/acad/`, `content/styleguide/`, `tools/design/`. Never change other content, front matter, or `hugo.toml` unless Chakkrit asks.
 - **Never overwrite Chakkrit's hand edits.** Before editing, run `git status` / `git diff`; uncommitted changes in a file are kept and you edit on top of them.

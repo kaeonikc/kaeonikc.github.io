@@ -1,0 +1,7 @@
+# Copy to ~/.config/kb/config.toml (all keys optional; these are the defaults).
+site   = "~/myUniverse/workflow/30_Content_House/personal-website/site"
+inbox  = "~/myUniverse/workflow/30_Content_House/kb-inbox"   # private raw chats: keep OUTSIDE the site repo
+editor = "code"          # command that opens a file
+lang   = "en"            # default language of new / polished notes (en | th)
+ai     = "claude -p"     # reads the prompt on stdin, prints the answer (Claude Code headless)
+push   = true            # kb publish pushes after committing
