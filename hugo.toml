@@ -107,3 +107,13 @@ summaryLength = 40
 [security]
   [security.funcs]
     getenv = ["^HUGO_", "^CI$"]
+
+# ---- CV page on/off ---------------------------------------------------------
+# render = "always"  → /cv/ is published and "CV" is in the menu
+# render = "never"   → /cv/ is not built; the menu item and the About-page link disappear
+[[cascade]]
+  [cascade.build]
+    render = "always"
+    list = "always"
+  [cascade.target]
+    path = "{/cv,/cv/**}"

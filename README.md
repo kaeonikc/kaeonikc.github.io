@@ -69,6 +69,8 @@ Lists show every language: a page without a translation in the visitor's languag
 | CV `/cv/` | `data/cv.json` + `static/cv/*.pdf`, rendered by `themes/acad/layouts/cv/section.html` | `cv web` (any folder; the site path is set in `mycv/layout.yaml` → `web.site`). `cv web --check` shows what would change |
 | Publications `/publications/` | The publications section of the same `data/cv.json` (★ = `highlight` in mycv) | `cv sync` / `cv add-pub`, then `cv web` |
 
+**Show / hide the CV:** at the end of `hugo.toml`, set `render = "always"` (shown) or `render = "never"` (hidden: no `/cv/` page, no menu item, no link on About), then commit and push. The PDFs in `static/cv/` are not linked anywhere while hidden; delete them too if they must not be reachable at all.
+
 `cv web` copies only files that really changed and does not install cvtool's `layouts/cv/list.html` (`web.install_layout: false`); even if that file appears, the theme's `cv/section.html` takes priority. Only the website PDFs (no references, no private data) are copied; the full CV stays hidden until a visitor clicks "Show full CV".
 
 ## Writing workflow: `kb` (Plan 2)
