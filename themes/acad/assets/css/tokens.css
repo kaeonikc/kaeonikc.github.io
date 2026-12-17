@@ -1,0 +1,52 @@
+/* ============================================================
+   acad design tokens: the ONLY place for colours, fonts, sizes.
+   Palette 6 "Charcoal and royal blue" (light) + derived dark.
+   Checked by tools/design/contrast.py (pairs listed at the end).
+   ============================================================ */
+:root{
+  /* colour: light */
+  --bg:#ffffff;
+  --text:#1f2328;
+  --heading:#2b2d33;
+  --accent:#2d5bb9;
+  --muted:#5b616e;
+  --rule:#e3e5ea;
+  --surface:#eef2fb;
+  --code-bg:#f5f6f8;
+  --warn:#8a5300;  --warn-bg:#fdf5e6;
+  --danger:#b42318; --danger-bg:#fdecea;
+
+  /* type */
+  --font-heading:"Source Serif 4","Noto Serif Thai",Georgia,serif;
+  --font-body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs-body:1.0625rem;      /* 17px */
+  --lh-body:1.75;
+  --lh-body-th:1.85;
+  --fs-h1:2.1rem; --fs-h2:1.5rem; --fs-h3:1.2rem; --fs-h4:1.05rem;
+  --fs-meta:.88rem;
+  --fw-heading:600;
+  --tracking-caps:.06em;
+
+  /* layout */
+  --measure:68ch;
+  --gap:clamp(1rem,4vw,2.5rem);
+  --wide:72rem;
+  --radius:4px;
+}
+[data-theme="dark"]{
+  --bg:#131519;
+  --text:#e3e5e9;
+  --heading:#f1f2f4;
+  --accent:#8fb0f0;
+  --muted:#a2a7b2;
+  --rule:#2a2e36;
+  --surface:#1b2333;
+  --code-bg:#1b1e24;
+  --warn:#f0b45a;  --warn-bg:#2a2214;
+  --danger:#f2867c; --danger-bg:#2c1716;
+}
+/* contrast pairs (fg on bg), checked in both modes:
+   text/bg heading/bg accent/bg muted/bg text/surface accent/surface
+   text/code-bg warn/warn-bg danger/danger-bg muted/code-bg */
+@media print{[data-theme="dark"]{--bg:#ffffff;--text:#1f2328;--heading:#2b2d33;--accent:#2d5bb9;--muted:#5b616e;--rule:#e3e5ea;--surface:#eef2fb;--code-bg:#f5f6f8;--warn:#8a5300;--warn-bg:#fdf5e6;--danger:#b42318;--danger-bg:#fdecea}}

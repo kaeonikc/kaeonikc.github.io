@@ -1,0 +1,9 @@
+# Pages captured by shoot.py (name: path). Keep the style guide first.
+pages:
+  - styleguide-en: /styleguide/
+  - styleguide-th: /th/styleguide/
+  - home-en: /
+  - home-th: /th/
+  - notes-en: /notes/
+  - note-en: /notes/programming/basic-python/
+  - note-th: /th/notes/programming/basic-python/

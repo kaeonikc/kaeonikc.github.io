@@ -2,6 +2,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; frame-src https://giscus.app; connect-src 'self' https://*.goatcounter.com; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+{{- if or .Draft (eq .Params.robots "noindex") }}<meta name="robots" content="noindex">{{ end }}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 <title>{{ $title }}</title>
@@ -19,11 +24,14 @@
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">
 {{- end }}
-<link rel="preload" href="{{ "fonts/source-serif-4-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/source-serif-4-latin-600-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- if eq site.Language.Lang "th" }}
-<link rel="preload" href="{{ "fonts/noto-serif-thai-thai-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-thai-thai-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- else }}
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-thai-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
-{{- $css := resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/main.css" . | minify | fingerprint }}
+{{- $main := resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/main.css" . }}
+{{- $css := slice (resources.Get "css/tokens.css") $main | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- if .Store.Get "hasMath" }}
 <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
