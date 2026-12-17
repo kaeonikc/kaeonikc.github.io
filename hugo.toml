@@ -1,0 +1,109 @@
+baseURL = "https://kaeonikc.github.io/"
+title = "Chakkrit Kaeonikhom"
+theme = "acad"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+enableGitInfo = false
+timeZone = "Asia/Bangkok"
+summaryLength = 40
+
+[pagination]
+  pagerSize = 20
+
+[taxonomies]
+  tag = "tags"
+
+[params]
+  author = "Chakkrit Kaeonikhom"
+  accent = "#1d4f91"           # keep in sync with the CV colour
+  github = "https://github.com/kaeonikc"
+  email = "chakkrit_kae@g.cmru.ac.th"
+  # filled in P1.4
+  goatcounter = ""             # e.g. "kaeonikc" -> https://kaeonikc.goatcounter.com
+  [params.giscus]
+    repo = ""                  # "kaeonikc/kaeonikc.github.io"
+    repoId = ""
+    category = ""
+    categoryId = ""
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    weight = 1
+    title = "Chakkrit Kaeonikhom"
+    [languages.en.params]
+      description = "Notes, writing and teaching of Chakkrit Kaeonikhom, physics lecturer at Chiang Mai Rajabhat University."
+      role = "Lecturer in Physics"
+      affiliation = "Chiang Mai Rajabhat University"
+  [languages.th]
+    label = "ไทย"
+    locale = "th"
+    weight = 2
+    title = "จักรกฤษ แก้วนิคม"
+    [languages.th.params]
+      description = "บันทึกความรู้ งานเขียน และสื่อการสอนของ จักรกฤษ แก้วนิคม อาจารย์สาขาวิชาฟิสิกส์ มหาวิทยาลัยราชภัฏเชียงใหม่"
+      role = "อาจารย์ สาขาวิชาฟิสิกส์"
+      affiliation = "มหาวิทยาลัยราชภัฏเชียงใหม่"
+
+[menus]
+  [[menus.main]]
+    identifier = "notes"
+    pageRef = "/notes"
+    weight = 10
+  [[menus.main]]
+    identifier = "blog"
+    pageRef = "/blog"
+    weight = 20
+  [[menus.main]]
+    identifier = "teaching"
+    pageRef = "/teaching"
+    weight = 30
+  [[menus.main]]
+    identifier = "publications"
+    pageRef = "/publications"
+    weight = 40
+  [[menus.main]]
+    identifier = "projects"
+    pageRef = "/projects"
+    weight = 50
+  [[menus.main]]
+    identifier = "cv"
+    pageRef = "/cv"
+    weight = 60
+  [[menus.main]]
+    identifier = "about"
+    pageRef = "/about"
+    weight = 70
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [["$$", "$$"], ["\\[", "\\]"]]
+          inline = [["$", "$"], ["\\(", "\\)"]]
+      [markup.goldmark.extensions.footnote]
+        enable = true
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[minify]
+  [minify.tdewolff.html]
+    keepWhitespace = false
+
+[security]
+  [security.funcs]
+    getenv = ["^HUGO_", "^CI$"]

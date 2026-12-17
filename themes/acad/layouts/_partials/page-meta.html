@@ -1,0 +1,7 @@
+{{- /* date · reading time · language note */ -}}
+<p class="page-meta">
+  {{- if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>{{ end }}
+  {{- if and (not .Lastmod.IsZero) (gt (.Lastmod.Sub .Date).Hours 24) }} · {{ i18n "updated" }} {{ partial "date.html" .Lastmod }}{{ end }}
+  {{- with partial "reading-time.html" . }} · {{ i18n "minRead" . }}{{ end }}
+  {{- range .Translations }} · {{ i18n "otherLang" }} <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>{{ end }}
+</p>

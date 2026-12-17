@@ -1,0 +1,4 @@
+name = "acad"
+license = "MIT"
+description = "Lean bilingual (TH/EN) academic theme for Chakkrit's site"
+min_version = "0.146.0"

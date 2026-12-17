@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="wrap prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- with .Sections }}
+  <ul class="section-list">
+    {{- range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="muted">({{ len .RegularPagesRecursive }})</span></li>{{ end }}
+  </ul>
+  {{- end }}
+  {{- $pages := .RegularPagesRecursive }}
+  {{- if $pages }}
+  <ul class="page-list">{{ range $pages.ByDate.Reverse }}{{ partial "page-item.html" . }}{{ end }}</ul>
+  {{- else if not .Sections }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
+</div>
+{{ end }}

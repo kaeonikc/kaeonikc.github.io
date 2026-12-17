@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="wrap article{{ if .Params.toc | default (gt .WordCount 400) }} has-toc{{ end }}">
+  <header class="article-header">
+    {{- with .Parent }}{{ if and (ne .Kind "home") (ne .Section "") }}<p class="crumb"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{- partial "page-meta.html" . }}
+    {{- partial "ai-disclosure.html" . }}
+  </header>
+  {{- if and (.Params.toc | default (gt .WordCount 400)) .TableOfContents }}
+  <nav class="toc" aria-label="{{ i18n "contents" }}"><p class="toc-title">{{ i18n "contents" }}</p>{{ .TableOfContents }}</nav>
+  {{- end }}
+  <div class="prose content">{{ .Content }}</div>
+  {{- with .GetTerms "tags" }}
+  <footer class="article-footer"><span class="muted">{{ i18n "tags" }}:</span>{{ range . }} <a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</footer>
+  {{- end }}
+</article>
+{{ end }}

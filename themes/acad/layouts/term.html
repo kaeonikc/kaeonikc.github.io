@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="wrap prose">
+  <h1>#{{ .Title }}</h1>
+  <ul class="page-list">{{ range .Pages.ByDate.Reverse }}{{ partial "page-item.html" . }}{{ end }}</ul>
+</div>
+{{ end }}

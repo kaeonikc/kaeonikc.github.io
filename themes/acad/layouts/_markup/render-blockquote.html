@@ -1,0 +1,14 @@
+{{- /* GitHub-alert syntax: > [!DEFINITION] Title  -> academic block */ -}}
+{{- if eq .Type "alert" }}
+{{- $t := lower .AlertType }}
+{{- $labels := dict
+  "en" (dict "definition" "Definition" "theorem" "Theorem" "example" "Example" "proof" "Proof" "note" "Note" "tip" "Tip" "warning" "Warning" "important" "Important" "caution" "Caution" "check" "To check")
+  "th" (dict "definition" "นิยาม" "theorem" "ทฤษฎีบท" "example" "ตัวอย่าง" "proof" "พิสูจน์" "note" "หมายเหตุ" "tip" "เกร็ด" "warning" "ข้อควรระวัง" "important" "สำคัญ" "caution" "ระวัง" "check" "ต้องตรวจสอบ") }}
+{{- $label := index (index $labels site.Language.Lang) $t | default (title $t) }}
+<div class="block block-{{ $t }}" role="note">
+  <p class="block-title">{{ $label }}{{ with .AlertTitle }}: {{ . }}{{ end }}</p>
+  {{ .Text }}
+</div>
+{{- else }}
+<blockquote>{{ .Text }}</blockquote>
+{{- end }}

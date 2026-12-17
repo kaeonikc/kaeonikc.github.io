@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="wrap prose home-intro">
+  <h1>{{ .Title }}</h1>
+  <p class="role">{{ site.Params.role }} · {{ site.Params.affiliation }}</p>
+  {{ .Content }}
+</div>
+<div class="wrap home-lists">
+  {{- range slice (dict "s" "notes" "t" "recentNotes" "a" "allNotes") (dict "s" "blog" "t" "recentWriting" "a" "allWriting") }}
+  {{- $pages := where site.RegularPages "Section" .s }}
+  <section>
+    <h2>{{ i18n .t }}</h2>
+    {{- if $pages }}
+    <ul class="page-list">{{ range first 6 $pages.ByLastmod.Reverse }}{{ partial "page-item.html" . }}{{ end }}</ul>
+    <p><a href="{{ (site.GetPage .s).RelPermalink }}">{{ i18n .a }} →</a></p>
+    {{- else }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
+  </section>
+  {{- end }}
+</div>
+{{ end }}

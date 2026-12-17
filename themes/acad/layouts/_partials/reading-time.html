@@ -1,0 +1,10 @@
+{{- /* Thai has no spaces between words: estimate from characters (~ 600 Thai chars/min), English from words (~ 220 wpm) */ -}}
+{{- $text := .Plain -}}
+{{- $mins := 0 -}}
+{{- if eq site.Language.Lang "th" -}}
+  {{- $mins = math.Ceil (div (float (len (split $text ""))) 600) -}}
+{{- else -}}
+  {{- $mins = math.Ceil (div (float .WordCount) 220) -}}
+{{- end -}}
+{{- if ge $mins 1 }}{{ return (int $mins) }}{{ end -}}
+{{- return 0 -}}

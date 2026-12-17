@@ -1,0 +1,24 @@
+// acad theme: dark-mode toggle and copy buttons. No dependencies.
+(function () {
+  var root = document.documentElement;
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".theme-toggle")) return;
+    var t = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch (err) {}
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    var th = root.lang === "th";
+    document.querySelectorAll("pre > code").forEach(function (code) {
+      var b = document.createElement("button");
+      b.className = "copy-btn"; b.type = "button"; b.textContent = th ? "คัดลอก" : "Copy";
+      b.addEventListener("click", function () {
+        navigator.clipboard.writeText(code.innerText).then(function () {
+          b.textContent = th ? "คัดลอกแล้ว" : "Copied";
+          setTimeout(function () { b.textContent = th ? "คัดลอก" : "Copy"; }, 1500);
+        });
+      });
+      code.parentNode.appendChild(b);
+    });
+  });
+})();

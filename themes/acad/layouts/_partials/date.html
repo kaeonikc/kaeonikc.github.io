@@ -1,0 +1,7 @@
+{{- /* Thai pages: Thai month names + Buddhist era */ -}}
+{{- if eq site.Language.Lang "th" -}}
+{{- $m := slice "ม.ค." "ก.พ." "มี.ค." "เม.ย." "พ.ค." "มิ.ย." "ก.ค." "ส.ค." "ก.ย." "ต.ค." "พ.ย." "ธ.ค." -}}
+{{ .Day }} {{ index $m (sub (int .Month) 1) }} {{ add .Year 543 }}
+{{- else -}}
+{{ .Format "2 January 2006" }}
+{{- end -}}

@@ -1,0 +1,5 @@
+{{- if .Params.ai_assisted }}
+<aside class="ai-note">
+  {{- with .Params.verified }}{{ i18n "aiDisclosure" (dict "Date" (partial "date.html" (time .))) }}{{ else }}{{ i18n "aiNotVerified" }}{{ end }}
+</aside>
+{{- end }}

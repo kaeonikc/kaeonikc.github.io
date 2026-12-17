@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="wrap prose">
+  <h1>{{ i18n .Data.Plural | default .Title }}</h1>
+  <p class="tag-cloud">{{ range .Data.Terms.ByCount }}<a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span class="muted">{{ .Count }}</span></a> {{ end }}</p>
+</div>
+{{ end }}

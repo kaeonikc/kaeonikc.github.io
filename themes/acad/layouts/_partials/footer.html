@@ -1,0 +1,6 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© {{ now.Year }} {{ site.Params.author }} · <a href="{{ site.Params.github }}">GitHub</a>
+      {{- with .OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">RSS</a>{{ end }}</p>
+  </div>
+</footer>
