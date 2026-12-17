@@ -1,0 +1,6 @@
+{{- /* Regular pages under section .path in all languages, translations collapsed, newest first. */ -}}
+{{- $path := .path }}
+{{- $all := slice }}
+{{- range hugo.Sites }}{{ with .GetPage $path }}{{ range .RegularPagesRecursive }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}
+{{- $out := partial "collapse-translations.html" $all }}
+{{- return (cond (gt (len $out) 0) (sort $out "Date" "desc") slice) }}

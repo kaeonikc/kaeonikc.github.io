@@ -1,0 +1,5 @@
+{{- /* Pages with tag key . (urlized term) in any language, translations collapsed. */ -}}
+{{- $k := . }}
+{{- $all := slice }}
+{{- range hugo.Sites }}{{ with .Taxonomies.tags }}{{ with index . $k }}{{ range .Pages }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- return (partial "collapse-translations.html" $all) }}

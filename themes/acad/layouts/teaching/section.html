@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- $isRoot := eq .Path "/teaching" }}
+<div class="wrap prose">
+  {{- if not $isRoot }}<p class="crumb"><a href="{{ (site.GetPage "/teaching").RelPermalink }}">{{ i18n "teaching" }}</a></p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{- if not $isRoot }}
+  <p class="page-meta">{{ with .Params.code }}<span>{{ . }}</span>{{ end }}{{ with .Params.term }} · {{ i18n "term" }} {{ . }}{{ end }}</p>
+  {{- end }}
+  {{ .Content }}
+  {{- if $isRoot }}
+    {{- $courses := partial "merged-sections.html" (dict "path" .Path) }}
+    {{- if $courses }}
+    <ul class="course-list">
+      {{- range $courses }}
+      <li>
+        <a class="course-title" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "lang-badge.html" . }}
+        <span class="muted course-meta">{{ with .Params.code }}{{ . }}{{ end }}{{ with .Params.term }} · {{ . }}{{ end }}</span>
+        {{- with .RawSummary }}<p class="summary">{{ . }}</p>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
+  {{- else }}
+    {{- $pages := partial "merged-pages.html" (dict "path" .Path) }}
+    {{- with $pages }}
+    <h2>{{ i18n "materials" }}</h2>
+    <ul class="page-list">{{ range sort . "Weight" "asc" }}{{ partial "page-item.html" . }}{{ end }}</ul>
+    {{- end }}
+  {{- end }}
+</div>
+{{ end }}

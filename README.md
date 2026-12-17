@@ -16,3 +16,14 @@ Hugo version is pinned in `.hugo-version` (CI reads it). Locally: `brew install 
 - Blocks: `> [!DEFINITION] Optional title` — also THEOREM, EXAMPLE, PROOF, NOTE, WARNING, CHECK.
   A `[!CHECK]` block marks something still to verify (publishing will refuse it later).
 - One language per note is fine: `index.en.md` (default) or `index.th.md`. Add the other file with the same `translationKey` to pair them.
+
+## Sections (P1.2)
+
+| Section | Folder | Notes |
+|---|---|---|
+| Notes | `content/notes/<topic>/<slug>/index.{en,th}.md` | Topic = folder; give each topic an `_index.en.md`/`_index.th.md` with `title` (+ optional `summary`). Index page groups notes by topic, with a tag cloud |
+| Writing | `content/blog/<year>/<slug>/index.{en,th}.md` | Listed by year |
+| Teaching | `content/teaching/<course>/_index.{en,th}.md` + material pages inside | Course front matter: `code: "SC 2202"`, `term: "2/2569"`, `summary`. Materials sorted by `weight` |
+| Projects | `content/projects/<slug>/index.{en,th}.md` | Front matter: `status: active|complete|planned|paused`, `summary`, `links: [{label: Source, url: "…"}]` |
+
+Lists show every language: a page without a translation in the visitor's language still appears, with a small `TH`/`EN` badge. Paired pages (`translationKey`) appear once. Tag counts include both languages.

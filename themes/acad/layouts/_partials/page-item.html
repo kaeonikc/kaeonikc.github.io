@@ -1,6 +1,8 @@
 <li class="page-item">
-  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-  {{- if ne .Language.Lang site.Language.Lang }} <span class="lang-badge" lang="{{ .Language.Locale }}">{{ .Language.Lang | upper }}</span>{{ end }}
+  <a href="{{ .RelPermalink }}"{{ if ne .Language.Lang site.Language.Lang }} hreflang="{{ .Language.Locale }}"{{ end }}>{{ .Title }}</a>
+  {{- partial "lang-badge.html" . }}
+  {{- with .Params.status }} <span class="status status-{{ . | urlize }}">{{ i18n (printf "status_%s" .) | default . }}</span>{{ end }}
   {{- if not .Date.IsZero }} <time class="muted" datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "date.html" .Date }}</time>{{ end }}
-  {{- with .Params.summary }}<p class="summary">{{ . }}</p>{{ end }}
+  {{- with .RawSummary }}<p class="summary">{{ . }}</p>{{ end }}
+  {{- with .Params.links }}<p class="item-links">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</p>{{ end }}
 </li>

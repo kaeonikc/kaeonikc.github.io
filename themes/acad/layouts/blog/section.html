@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- $pages := partial "merged-pages.html" (dict "path" .Path) }}
+<div class="wrap prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- if not $pages }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
+  {{- $years := slice }}
+  {{- range $pages }}{{ $years = $years | append .Date.Year }}{{ end }}
+  {{- range ($years | uniq | sort | collections.Reverse) }}
+    {{- $y := . }}
+    <section class="year-group">
+      <h2 class="year">{{ if eq site.Language.Lang "th" }}{{ add $y 543 }}{{ else }}{{ $y }}{{ end }}</h2>
+      <ul class="page-list">{{ range $pages }}{{ if eq .Date.Year $y }}{{ partial "page-item.html" . }}{{ end }}{{ end }}</ul>
+    </section>
+  {{- end }}
+  {{- partial "tag-cloud.html" (dict "pages" $pages) }}
+</div>
+{{ end }}

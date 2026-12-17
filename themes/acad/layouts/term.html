@@ -1,6 +1,8 @@
 {{ define "main" }}
+{{- $pages := partial "tagged-pages.html" (path.Base .Path) }}
 <div class="wrap prose">
-  <h1>#{{ .Title }}</h1>
-  <ul class="page-list">{{ range .Pages.ByDate.Reverse }}{{ partial "page-item.html" . }}{{ end }}</ul>
+  <p class="crumb"><a href="{{ (site.GetPage "/tags").RelPermalink }}">{{ i18n "tags" }}</a></p>
+  <h1>#{{ path.Base .Path }}</h1>
+  <ul class="page-list">{{ range sort $pages "Date" "desc" }}{{ partial "page-item.html" . }}{{ end }}</ul>
 </div>
 {{ end }}

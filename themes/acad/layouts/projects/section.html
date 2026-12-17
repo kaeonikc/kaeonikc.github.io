@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{- $pages := partial "merged-pages.html" (dict "path" .Path) }}
+<div class="wrap prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- if $pages }}
+  <ul class="page-list project-list">{{ range $pages }}{{ partial "page-item.html" . }}{{ end }}</ul>
+  {{- else }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
+</div>
+{{ end }}

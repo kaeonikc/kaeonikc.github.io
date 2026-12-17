@@ -1,6 +1,10 @@
 {{ define "main" }}
+{{- $keys := slice }}
+{{- range hugo.Sites }}{{ range $k, $v := .Taxonomies.tags }}{{ $keys = $keys | append $k }}{{ end }}{{ end }}
 <div class="wrap prose">
-  <h1>{{ i18n .Data.Plural | default .Title }}</h1>
-  <p class="tag-cloud">{{ range .Data.Terms.ByCount }}<a class="tag" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span class="muted">{{ .Count }}</span></a> {{ end }}</p>
+  <h1>{{ i18n "tags" }}</h1>
+  <p class="tag-cloud tag-cloud-full">
+  {{- range $keys | uniq | sort }}<a class="tag" href="{{ partial "tag-url.html" . }}">#{{ . }} <span class="muted">{{ len (partial "tagged-pages.html" .) }}</span></a> {{ end }}
+  </p>
 </div>
 {{ end }}

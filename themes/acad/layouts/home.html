@@ -6,11 +6,11 @@
 </div>
 <div class="wrap home-lists">
   {{- range slice (dict "s" "notes" "t" "recentNotes" "a" "allNotes") (dict "s" "blog" "t" "recentWriting" "a" "allWriting") }}
-  {{- $pages := where site.RegularPages "Section" .s }}
+  {{- $pages := partial "merged-pages.html" (dict "path" (printf "/%s" .s)) }}
   <section>
     <h2>{{ i18n .t }}</h2>
     {{- if $pages }}
-    <ul class="page-list">{{ range first 6 $pages.ByLastmod.Reverse }}{{ partial "page-item.html" . }}{{ end }}</ul>
+    <ul class="page-list">{{ range first 6 $pages }}{{ partial "page-item.html" . }}{{ end }}</ul>
     <p><a href="{{ (site.GetPage .s).RelPermalink }}">{{ i18n .a }} →</a></p>
     {{- else }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
   </section>

@@ -1,0 +1,13 @@
+{{- /* Input: slice of pages from any language. Output: current-language pages
+       plus other-language pages that have no current-language translation. */ -}}
+{{- $cur := site.Language.Lang }}
+{{- $out := slice }}
+{{- range . }}
+  {{- if eq .Language.Lang $cur }}{{ $out = $out | append . }}
+  {{- else }}
+    {{- $has := false }}
+    {{- range .Translations }}{{ if eq .Language.Lang $cur }}{{ $has = true }}{{ end }}{{ end }}
+    {{- if not $has }}{{ $out = $out | append . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return $out }}

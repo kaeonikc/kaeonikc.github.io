@@ -1,0 +1,4 @@
+{{- $k := . }}{{ $url := "" }}
+{{- with site.GetPage (printf "/tags/%s" $k) }}{{ $url = .RelPermalink }}{{ end }}
+{{- if not $url }}{{ range hugo.Sites }}{{ with .GetPage (printf "/tags/%s" $k) }}{{ if not $url }}{{ $url = .RelPermalink }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- return $url }}

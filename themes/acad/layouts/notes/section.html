@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $isRoot := eq .Path "/notes" }}
+{{- $pages := partial "merged-pages.html" (dict "path" .Path) }}
+<div class="wrap prose">
+  {{- if not $isRoot }}<p class="crumb"><a href="{{ (site.GetPage "/notes").RelPermalink }}">{{ i18n "notes" }}</a></p>{{ end }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- if not $pages }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
+
+  {{- if $isRoot }}
+    {{- /* topic paths in order of first appearance, then sorted by title */ -}}
+    {{- $topics := slice }}
+    {{- range $pages }}{{ $topics = $topics | append .CurrentSection.Path }}{{ end }}
+    {{- $topics = $topics | uniq }}
+    {{- $rows := slice }}
+    {{- range $topics }}
+      {{- $p := . }}
+      {{- $sec := site.GetPage $p }}
+      {{- if not $sec }}{{ range hugo.Sites }}{{ with .GetPage $p }}{{ if not $sec }}{{ $sec = . }}{{ end }}{{ end }}{{ end }}{{ end }}
+      {{- $title := cond (eq $p "/notes") (i18n "general") $sec.Title }}
+      {{- $rows = $rows | append (dict "path" $p "title" $title "sec" $sec) }}
+    {{- end }}
+    {{- $rows = sort $rows "title" }}
+    {{- if gt (len $rows) 1 }}
+    <nav class="topic-index" aria-label="{{ i18n "topics" }}">
+      <span class="caps-label">{{ i18n "topics" }}</span>
+      {{- range $rows }}<a href="#topic-{{ .path | urlize }}">{{ .title }}</a>{{ end }}
+    </nav>
+    {{- end }}
+    {{- range $rows }}
+      {{- $path := .path }}
+      {{- $group := slice }}
+      {{- range $pages }}{{ if eq .CurrentSection.Path $path }}{{ $group = $group | append . }}{{ end }}{{ end }}
+      <section class="topic" id="topic-{{ $path | urlize }}">
+        <h2>{{ if and .sec (ne $path "/notes") }}<a href="{{ .sec.RelPermalink }}">{{ .title }}</a>{{ partial "lang-badge.html" .sec }}{{ else }}{{ .title }}{{ end }} <span class="count">{{ len $group }}</span></h2>
+        <ul class="page-list">{{ range $group }}{{ partial "page-item.html" . }}{{ end }}</ul>
+      </section>
+    {{- end }}
+    {{- partial "tag-cloud.html" (dict "pages" $pages) }}
+  {{- else }}
+    <ul class="page-list">{{ range $pages }}{{ partial "page-item.html" . }}{{ end }}</ul>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,1 @@
+{{- if ne .Language.Lang site.Language.Lang }} <span class="lang-badge" lang="{{ .Language.Locale }}" title="{{ i18n "onlyIn" }} {{ .Language.Label }}">{{ .Language.Lang | upper }}</span>{{ end -}}

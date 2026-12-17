@@ -1,0 +1,9 @@
+{{- /* Tags used by .pages, each with its count over all languages (translations counted once). */ -}}
+{{- $keys := slice }}
+{{- range .pages }}{{ range .GetTerms "tags" }}{{ $keys = $keys | append (path.Base .Path) }}{{ end }}{{ end }}
+{{- with $keys | uniq | sort }}
+<nav class="tag-cloud" aria-label="{{ i18n "tags" }}">
+  <span class="caps-label">{{ i18n "tags" }}</span>
+  {{- range . }}<a class="tag" href="{{ partial "tag-url.html" . }}">#{{ . }} <span class="muted">{{ len (partial "tagged-pages.html" .) }}</span></a>{{ end }}
+</nav>
+{{- end }}

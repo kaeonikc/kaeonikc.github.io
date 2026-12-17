@@ -1,0 +1,6 @@
+{{- /* Direct subsections of .path in all languages, translations collapsed, by weight then title. */ -}}
+{{- $path := .path }}
+{{- $all := slice }}
+{{- range hugo.Sites }}{{ with .GetPage $path }}{{ range .Sections }}{{ $all = $all | append . }}{{ end }}{{ end }}{{ end }}
+{{- $out := partial "collapse-translations.html" $all }}
+{{- return (cond (gt (len $out) 0) (sort $out "Title") slice) }}
