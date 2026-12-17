@@ -1,0 +1,14 @@
+{{- /* giscus comments: on for notes/blog (front matter `comments: false` turns off), once
+       params.giscus.repoId and categoryId are set. One thread per note across languages. */ -}}
+{{- $g := site.Params.giscus }}
+{{- $on := in (slice "notes" "blog") .Section }}{{ if isset .Params "comments" }}{{ $on = .Params.comments }}{{ end }}
+{{- if and $on $g.repo $g.repoId $g.categoryId }}
+<section class="comments" data-pagefind-ignore aria-labelledby="comments-title">
+  <h2 id="comments-title" class="comments-title">{{ i18n "comments" }}</h2>
+  <div class="giscus-mount"
+       data-repo="{{ $g.repo }}" data-repo-id="{{ $g.repoId }}"
+       data-category="{{ $g.category }}" data-category-id="{{ $g.categoryId }}"
+       data-term="{{ .TranslationKey }}"
+       data-lang="{{ site.Language.Lang }}"></div>
+</section>
+{{- end }}

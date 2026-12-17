@@ -1,17 +1,18 @@
 {{ define "main" }}
-<article class="wrap article{{ if .Params.toc | default (gt .WordCount 400) }} has-toc{{ end }}">
+<article data-pagefind-body data-pagefind-filter="section:{{ .Section | default "page" }}" data-pagefind-meta="lang:{{ .Language.Lang }}" class="wrap article{{ if .Params.toc | default (gt .WordCount 400) }} has-toc{{ end }}">
   <header class="article-header">
     {{- with .Parent }}{{ if and (ne .Kind "home") (ne .Section "") }}<p class="crumb"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}{{ end }}
-    <h1>{{ .Title }}</h1>
-    {{- partial "page-meta.html" . }}
+    <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+    <div data-pagefind-ignore>{{ partial "page-meta.html" . }}</div>
     {{- partial "ai-disclosure.html" . }}
   </header>
   {{- if and (.Params.toc | default (gt .WordCount 400)) .TableOfContents }}
   <nav class="toc" aria-label="{{ i18n "contents" }}"><p class="toc-title">{{ i18n "contents" }}</p>{{ .TableOfContents }}</nav>
   {{- end }}
   <div class="prose content">{{ partial "content.html" . }}</div>
-  {{- partial "references.html" . }}
-  {{- if in (slice "notes" "blog") .Section }}{{ partial "backlinks.html" . }}{{ end }}
+  <div data-pagefind-ignore>{{ partial "references.html" . }}</div>
+  <div data-pagefind-ignore>{{ if in (slice "notes" "blog") .Section }}{{ partial "backlinks.html" . }}{{ end }}</div>
+  {{- partial "comments.html" . }}
   {{- with .GetTerms "tags" }}
   <footer class="article-footer"><span class="muted">{{ i18n "tags" }}:</span>{{ range . }} <a class="tag" href="{{ .RelPermalink }}">#{{ path.Base .Path }}</a>{{ end }}</footer>
   {{- end }}

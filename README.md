@@ -42,3 +42,21 @@ Lists show every language: a page without a translation in the visitor's languag
 | Backlinks | — | "Linked from" list under every note and post |
 
 `refs.bib` starts with three real cosmology references used by the style guide; keep or replace them (the style guide cites `weinberg2008`, `riess2022`, `planck2018`).
+
+## Search, comments, statistics (P1.4)
+
+| Feature | Status | How |
+|---|---|---|
+| Search | On | `/search/` (header icon, or press `/`). Pagefind index of article text in both languages, built in CI. Excluded from the index: math, breadcrumbs, AI note (see `pagefind.yml`). Local test: `hugo -d public && npx -y pagefind@1.6.0 && python3 -m http.server -d public` |
+| Comments (giscus) | Off until `categoryId` is set | Notes and posts only; `comments: false` in front matter hides them. One thread per note shared by its EN and TH versions; loads only when scrolled near; follows light/dark |
+| Visitor stats (GoatCounter) | Off until `goatcounter` is set | Cookie-free; loaded only in production builds; GoatCounter ignores localhost |
+
+### Turn on comments (once)
+1. GitHub → repo **Settings → General → Features → Discussions** ✔.
+2. Install the giscus app on this repo: <https://github.com/apps/giscus> → *Only select repositories* → `kaeonikc.github.io`.
+3. Repo → **Discussions** → create a category **Comments**, format *Announcement* (only you and giscus can start threads).
+4. Open <https://giscus.app>, enter `kaeonikc/kaeonikc.github.io`, choose category *Comments*, and copy the `data-category-id` value into `hugo.toml` → `[params.giscus] categoryId = "…"`. (`repoId` is already filled in.)
+
+### Turn on statistics (once)
+1. Create a free account at <https://www.goatcounter.com/signup> with code `kaeonikc` (or any code).
+2. Put the code in `hugo.toml` → `goatcounter = "kaeonikc"`. Stats appear at `https://kaeonikc.goatcounter.com`.

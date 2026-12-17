@@ -22,10 +22,10 @@ summaryLength = 40
   # filled in P1.4
   goatcounter = ""             # e.g. "kaeonikc" -> https://kaeonikc.goatcounter.com
   [params.giscus]
-    repo = ""                  # "kaeonikc/kaeonikc.github.io"
-    repoId = ""
-    category = ""
-    categoryId = ""
+    repo = "kaeonikc/kaeonikc.github.io"
+    repoId = "R_kgDOLQ1UNA"
+    category = "Comments"   # Discussions category used for comments
+    categoryId = ""             # from giscus.app (see README "Comments")
 
 [languages]
   [languages.en]

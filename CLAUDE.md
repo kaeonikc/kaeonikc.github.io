@@ -17,6 +17,7 @@ Hugo site for kaeonikc.github.io with the in-repo theme `themes/acad`. Specs: `.
 - Thai: line height ≥ 1.85 for body, never `overflow:hidden` on text, check that vowels and tone marks are not clipped.
 - Hugo ≥ 0.158 names: `.Language.Locale`, `.Language.Label`, `hugo.Sites`; templates live in `layouts/` root, `_partials/`, `_markup/`, `_shortcodes/`.
 - Equations: `\label{key}` in display math is numbered by `_markup/render-passthrough.html`; `$\eqref{key}$` inline becomes a link. Citations: `refs.bib` → `python3 tools/refs/bib2json.py` → `data/refs.json`.
+- Search: Pagefind indexes only `<article data-pagefind-body>` (single pages); exclusions in `pagefind.yml`; UI in `layouts/search/page.html` + `assets/js/search.js`. Comments: `_partials/comments.html` (giscus, off until `params.giscus.categoryId`). Stats: GoatCounter in `head.html` (production only, off until `params.goatcounter`).
 - KaTeX: math is rendered by Hugo (`transform.ToMath`) with `katex-` prefixed classes; `static/katex/katex.min.css` has been patched to match. If KaTeX CSS is updated, re-apply the `.accent/.base/.sizing/.strut/.tag → .katex-*` renaming.
 
 ## Scope and safety

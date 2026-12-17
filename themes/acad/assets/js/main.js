@@ -34,8 +34,42 @@
     });
     art.classList.add("has-sidenotes");
   }
+  // "/" opens search (or focuses it on the search page)
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var box = document.getElementById("search-input");
+    e.preventDefault();
+    if (box) { box.focus(); box.select(); return; }
+    var link = document.querySelector(".search-link");
+    if (link) location.href = link.href;
+  });
+  // giscus: load when the comments come near the viewport; follow the light/dark toggle
+  function giscusTheme() { return root.dataset.theme === "dark" ? "dark" : "light"; }
+  function comments() {
+    var m = document.querySelector(".giscus-mount");
+    if (!m) return;
+    var load = function () {
+      var s = document.createElement("script");
+      s.src = "https://giscus.app/client.js"; s.async = true; s.crossOrigin = "anonymous";
+      var a = { repo: m.dataset.repo, "repo-id": m.dataset.repoId, category: m.dataset.category, "category-id": m.dataset.categoryId,
+        mapping: "specific", term: m.dataset.term, strict: "1", "reactions-enabled": "1", "emit-metadata": "0",
+        "input-position": "bottom", theme: giscusTheme(), lang: m.dataset.lang, loading: "lazy" };
+      Object.keys(a).forEach(function (k) { s.setAttribute("data-" + k, a[k]); });
+      m.appendChild(s);
+    };
+    if (!("IntersectionObserver" in window)) return load();
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "600px" });
+    io.observe(m);
+  }
+  new MutationObserver(function () {
+    var f = document.querySelector("iframe.giscus-frame");
+    if (f) f.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, "https://giscus.app");
+  }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   document.addEventListener("DOMContentLoaded", function () {
     sidenotes();
+    comments();
     var th = root.lang === "th";
     document.querySelectorAll("pre > code").forEach(function (code) {
       var b = document.createElement("button");

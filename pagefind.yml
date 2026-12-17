@@ -1,0 +1,9 @@
+# Pagefind search index settings (read by `npx pagefind` in CI, run from the repo root).
+site: public
+exclude_selectors:
+  - ".katex"            # rendered math (MathML + HTML duplicates the text)
+  - ".crumb"
+  - ".ai-note"
+  - ".footnote-backref"
+  - ".anchor"
+  - ".copy-btn"

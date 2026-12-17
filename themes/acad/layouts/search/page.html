@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $other := "" }}{{ range hugo.Sites }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other = .Language.Lang }}{{ end }}{{ end }}
+<div class="wrap prose">
+  <h1>{{ .Title }}</h1>
+  <div id="search" class="search" data-base="{{ "pagefind/" | relURL }}" data-other="{{ $other }}" data-lang="{{ site.Language.Lang }}"
+       data-msg-none="{{ i18n "searchNoResults" }}" data-msg-unavailable="{{ i18n "searchUnavailable" }}" data-msg-count="{{ i18n "searchCount" }}">
+    <form class="search-form" role="search" action="" onsubmit="return false">
+      <label class="visually-hidden" for="search-input">{{ i18n "search" }}</label>
+      <input id="search-input" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="{{ i18n "searchPlaceholder" }}" autofocus>
+    </form>
+    <div class="search-filters" role="group" aria-label="{{ i18n "searchIn" }}">
+      {{- range slice "" "notes" "blog" "teaching" "projects" }}
+      <button type="button" data-section="{{ . }}"{{ if eq . "" }} aria-pressed="true"{{ else }} aria-pressed="false"{{ end }}>{{ if eq . "" }}{{ i18n "all" }}{{ else }}{{ i18n . }}{{ end }}</button>
+      {{- end }}
+    </div>
+    <p class="search-status muted" aria-live="polite"></p>
+    <ol class="search-results"></ol>
+  </div>
+</div>
+{{- $js := resources.Get "js/search.js" | minify | fingerprint }}
+<script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

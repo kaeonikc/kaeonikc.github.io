@@ -89,7 +89,7 @@ pre:hover .copy-btn,.copy-btn:focus{opacity:1}
 .page-item .summary{margin:.15rem 0 0;font-size:.95rem;color:var(--muted)}
 .lang-badge{font-size:.68rem;font-weight:600;color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:0 .3rem;vertical-align:.15em}
 .section-list{columns:2 14rem}
-.tag{font-size:.85rem;text-decoration:none;margin-right:.4rem}
+.tag{display:inline-block;font-size:.85rem;text-decoration:none;margin-right:.55rem;padding:.2rem 0;min-height:24px}
 .article-footer{font-size:.9rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule)}
 .home-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:0 2.5rem;max-width:var(--wide)}
 
@@ -118,8 +118,8 @@ h2 .count{font-family:var(--font-body);font-size:.8rem;font-weight:400;color:var
 /* equations, citations, references, backlinks, wiki-links (P1.3) */
 .eq{scroll-margin-top:1rem}
 .eq:target .katex-display{background:var(--surface)}
-a.eqref,a.cite{text-decoration:none}
-a.eqref:hover,a.cite:hover{text-decoration:underline}
+a.eqref,a.cite{text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:.22em}
+a.eqref:hover,a.cite:hover{text-decoration-style:solid}
 .cite-missing,.eqref-missing{color:var(--danger)}
 a.wikilink{text-decoration-style:dotted}
 .references,.backlinks{margin-top:3rem;padding-top:.5rem;border-top:1px solid var(--rule);font-size:.92rem}
@@ -147,6 +147,26 @@ html[lang="en"] .references-title,html[lang="en"] .backlinks-title{font-variant-
   .article.has-toc.has-sidenotes .toc{grid-column:1;grid-row:auto;position:static;border:1px solid var(--rule);border-radius:var(--radius);margin:0 0 2rem}
 }
 .article.has-toc .references,.article.has-toc .backlinks{grid-column:1}
+
+/* search, comments (P1.4) */
+.search-link{display:flex;color:var(--muted)}.search-link:hover{color:var(--accent)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.search-form input{width:100%;font:inherit;font-size:1.1rem;color:var(--text);background:var(--bg);border:1px solid var(--rule);border-bottom:2px solid var(--heading);border-radius:var(--radius) var(--radius) 0 0;padding:.6rem .8rem}
+.search-form input:focus{outline:none;border-bottom-color:var(--accent)}
+.search-filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.search-filters button{font:inherit;font-size:.85rem;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:999px;padding:.15rem .75rem;cursor:pointer}
+.search-filters button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--surface)}
+.search-status{font-size:.85rem;min-height:1.4em}
+.search-results{list-style:none;padding:0}.prose .search-results{padding:0}
+.search-hit{padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.search-hit>a{font-family:var(--font-heading);font-weight:var(--fw-heading);font-size:1.05rem;color:var(--heading);text-decoration:none}
+.search-hit>a:hover{color:var(--accent)}
+.search-excerpt{margin:.2rem 0 0;font-size:.92rem;color:var(--muted)}
+.search-excerpt mark{background:var(--surface);color:var(--text);padding:0 .1em;border-radius:2px}
+.comments{margin-top:3rem;padding-top:.5rem;border-top:1px solid var(--rule)}
+.comments-title{font-size:1.1rem;border:0;margin:1rem 0 .8rem;padding:0}
+html[lang="en"] .comments-title{font-variant-caps:all-small-caps;letter-spacing:var(--tracking-caps);font-size:1.25rem}
+.article.has-toc .comments{grid-column:1}
 
 /* academic blocks */
 .block{border-left:3px solid var(--accent);background:var(--surface);padding:.7em 1em;border-radius:0}
