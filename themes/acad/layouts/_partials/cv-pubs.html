@@ -1,0 +1,15 @@
+{{- /* Publication list. Input: dict "items" (cv.json pubs items), "numbered" bool. */ -}}
+<ol class="pub-list"{{ if .numbered }} reversed{{ end }}>
+{{- range .items }}
+  <li class="pub{{ if .highlight }} pub-selected{{ end }}" id="pub-{{ .key }}">
+    <span class="pub-title">{{ .title }}</span>
+    <span class="pub-authors">{{ range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ if $a.me }}<strong>{{ $a.name }}</strong>{{ else }}{{ $a.name }}{{ end }}{{ end }}</span>
+    <span class="pub-venue">{{ with .venue }}<em>{{ . }}</em>{{ end }}{{ with .year }} ({{ . }}){{ end }}{{ with .note }} · {{ . }}{{ end }}</span>
+    <span class="pub-links">
+      {{- with .doi }}<a href="https://doi.org/{{ . }}">DOI</a>{{ end }}
+      {{- with .arxiv }}<a href="https://arxiv.org/abs/{{ . }}">arXiv:{{ . }}</a>{{ end }}
+      {{- with .url }}<a href="{{ . }}">{{ i18n "link" }}</a>{{ end }}
+    </span>
+  </li>
+{{- end }}
+</ol>

@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- $cv := partial "cv-data.html" . }}
+{{- $sec := false }}{{ with $cv }}{{ range .sections }}{{ if eq .kind "pubs" }}{{ $sec = . }}{{ end }}{{ end }}{{ end }}
+<div class="wrap prose pubs-page">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- with $sec }}
+    {{- $n := 0 }}{{ range .groups }}{{ $n = add $n (len .items) }}{{ end }}
+    <p class="muted pubs-legend">{{ i18n "pubsCount" $n }} · <span class="pub-star" aria-hidden="true">★</span> {{ i18n "selected" }}</p>
+    {{- range .groups }}
+      <section class="pub-group">
+        {{- with .title }}<h2>{{ . }}</h2>{{ end }}
+        {{- partial "cv-pubs.html" (dict "items" .items "numbered" false) }}
+      </section>
+    {{- end }}
+  {{- else }}
+  <p class="muted">{{ i18n "cvMissing" }}</p>
+  {{- end }}
+</div>
+{{ end }}

@@ -60,3 +60,13 @@ Lists show every language: a page without a translation in the visitor's languag
 ### Turn on statistics (once)
 1. Create a free account at <https://www.goatcounter.com/signup> with code `kaeonikc` (or any code).
 2. Put the code in `hugo.toml` → `goatcounter = "kaeonikc"`. Stats appear at `https://kaeonikc.goatcounter.com`.
+
+## About, CV, publications (P1.5)
+
+| Page | Source | Update |
+|---|---|---|
+| About | `content/about/index.{en,th}.md` (bio) + profile panel from `data/cv.json` | Edit the Markdown. The bio is a first draft written from the CV data: check it |
+| CV `/cv/` | `data/cv.json` + `static/cv/*.pdf`, rendered by `themes/acad/layouts/cv/section.html` | In `mycv`: `cv build --site ~/myUniverse/workflow/30_Content_House/personal-website/site` |
+| Publications `/publications/` | The publications section of the same `data/cv.json` (★ = `highlight` in mycv) | `cv sync` / `cv add-pub` in mycv, then the same `cv build --site …` |
+
+`cv build --site` also installs `layouts/cv/list.html` (its own web template). That file is harmless: the theme's `cv/section.html` takes priority, so the CV page always uses the site's style. Only the website PDFs (no references, no private data) are copied; the full CV stays hidden until a visitor clicks "Show full CV".

@@ -1,0 +1,1230 @@
+{
+ "en": {
+  "lang": "en",
+  "profile": "full",
+  "private": false,
+  "sep": ", ",
+  "labels": {
+   "education": "Education",
+   "positions": "Employment",
+   "teaching": "Teaching",
+   "publications": "Publications",
+   "grants": "Grants, Scholarships and Awards",
+   "activities": "Talks and Activities",
+   "languages": "Languages",
+   "skills": "Computer Skills",
+   "references": "References",
+   "journal": "Journal Articles",
+   "conference": "Conference Proceedings",
+   "preprint": "Preprints",
+   "book": "Books and Chapters",
+   "thesis": "Theses",
+   "other": "Other Publications",
+   "talk": "Talks",
+   "workshop": "Workshops Organised",
+   "conferences": "Conferences Attended",
+   "outreach": "Outreach",
+   "service": "Academic Service",
+   "thesis_label": "Thesis",
+   "supervisors": "Supervisors",
+   "email": "Email",
+   "updated": "Last updated",
+   "page": "Page",
+   "undergrad": "Undergraduate",
+   "postgrad": "Postgraduate",
+   "show_cv": "Show full CV",
+   "hide_cv": "Hide full CV",
+   "download": "Download PDF",
+   "full": "full",
+   "short": "short"
+  },
+  "person": {
+   "name": "Chakkrit Kaeonikhom",
+   "title": "Lecturer in Physics",
+   "affiliation": "Faculty of Science and Technology, Chiang Mai Rajabhat University, Chiang Mai, Thailand",
+   "address": "",
+   "birthdate": "",
+   "summary": "",
+   "contacts": [
+    {
+     "kind": "email",
+     "text": "chakkrit_kae@g.cmru.ac.th",
+     "url": "mailto:chakkrit_kae@g.cmru.ac.th"
+    },
+    {
+     "kind": "website",
+     "text": "https://kaeonikc.github.io/",
+     "url": "https://kaeonikc.github.io/"
+    },
+    {
+     "kind": "link",
+     "text": "GitHub",
+     "url": "https://github.com/kaeonikc"
+    }
+   ]
+  },
+  "sections": [
+   {
+    "id": "education",
+    "title": "Education",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "when": "2019–2023",
+        "title": "Ph.D. (Cosmology)",
+        "sub": "Institute of Cosmology and Gravitation, University of Portsmouth",
+        "place": "Portsmouth, UK",
+        "lines": [
+         "Thesis: Interacting Vacuum Cosmology",
+         "Supervisors: Hooshyar Assadullahi, David Wands, Jascha Schewtschenko"
+        ],
+        "highlight": true,
+        "link": "",
+        "idx": 0
+       },
+       {
+        "when": "2009–2011",
+        "title": "M.S. (Physics)",
+        "sub": "Department of Physics, Naresuan University",
+        "place": "Phitsanulok, Thailand",
+        "lines": [
+         "Thesis: Dark Energy from Single Scalar Field Models",
+         "Supervisors: Burin Gumjudpai",
+         "with M.TP. from The Institute for Fundamental Study"
+        ],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "2002–2006",
+        "title": "B.S. (Physics)",
+        "sub": "Department of Physics, Naresuan University",
+        "place": "Phitsanulok, Thailand",
+        "lines": [
+         "Senior project: Variational Principle Approach to General Relativity",
+         "Supervisors: Burin Gumjudpai"
+        ],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "positions",
+    "title": "Employment",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "when": "2012–Present",
+        "title": "Lecturer in Physics",
+        "sub": "Chiang Mai Rajabhat University",
+        "place": "Chiang Mai, Thailand",
+        "lines": [],
+        "highlight": true,
+        "link": "",
+        "idx": 0
+       },
+       {
+        "when": "2009–2011",
+        "title": "Research Assistant in Cosmology",
+        "sub": "The Institute for Fundamental Study, Naresuan University",
+        "place": "Phitsanulok, Thailand",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "2009–2010",
+        "title": "Teaching Assistant in Introductory Physics Laboratory",
+        "sub": "Department of Physics, Naresuan University",
+        "place": "Phitsanulok, Thailand",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       },
+       {
+        "when": "2007–2009",
+        "title": "Teacher in Physics, Mathematics and General Science",
+        "sub": "Naresuan University Secondary Demonstration School",
+        "place": "Phitsanulok, Thailand",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "publications",
+    "title": "Publications",
+    "kind": "pubs",
+    "groups": [
+     {
+      "title": "Journal Articles",
+      "items": [
+       {
+        "key": "kaeonikhom2023observational",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "H. Assadullahi",
+          "me": false
+         },
+         {
+          "name": "J. Schewtschenko",
+          "me": false
+         },
+         {
+          "name": "D. Wands",
+          "me": false
+         }
+        ],
+        "title": "Observational constraints on interacting vacuum energy with linear interactions",
+        "venue": "JCAP 01, 042",
+        "year": "2023",
+        "doi": "10.1088/1475-7516/2023/01/042",
+        "arxiv": "2210.05363",
+        "url": "",
+        "note": "",
+        "highlight": true
+       },
+       {
+        "key": "kaeonikhom2020qualitative",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "P. Rangdee",
+          "me": false
+         },
+         {
+          "name": "H. Assadullahi",
+          "me": false
+         },
+         {
+          "name": "B. Gumjudpai",
+          "me": false
+         },
+         {
+          "name": "J. A. Schewtschenko",
+          "me": false
+         },
+         {
+          "name": "D. Wands",
+          "me": false
+         }
+        ],
+        "title": "Qualitative dynamics of interacting vacuum cosmologies",
+        "venue": "Phys. Rev. D 102, 123519",
+        "year": "2020",
+        "doi": "10.1103/PhysRevD.102.123519",
+        "arxiv": "2007.12181",
+        "url": "",
+        "note": "",
+        "highlight": true
+       },
+       {
+        "key": "kaeonikhom2018redshift",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "T. Chantavat",
+          "me": false
+         }
+        ],
+        "title": "Redshift-space distortion from dynamical dark energy with time-dependent Lagrangian perturbation theory",
+        "venue": "Phys. Rev. D 98, 083534",
+        "year": "2018",
+        "doi": "10.1103/PhysRevD.98.083534",
+        "arxiv": "1810.11838",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
+        "key": "kaeonikhom2012dynamics",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "D. Singleton",
+          "me": false
+         },
+         {
+          "name": "S. V. Sushkov",
+          "me": false
+         },
+         {
+          "name": "N. Yongram",
+          "me": false
+         }
+        ],
+        "title": "Dynamics of Dirac-Born-Infeld dark energy interacting with dark matter",
+        "venue": "Phys. Rev. D 86, 124049",
+        "year": "2012",
+        "doi": "10.1103/PhysRevD.86.124049",
+        "arxiv": "1209.5219",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
+        "key": "kaeonikhom2011observational",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "B. Gumjudpai",
+          "me": false
+         },
+         {
+          "name": "E. N. Saridakis",
+          "me": false
+         }
+        ],
+        "title": "Observational constraints on phantom power-law cosmology",
+        "venue": "Phys. Lett. B 695, 45",
+        "year": "2011",
+        "doi": "10.1016/j.physletb.2010.11.047",
+        "arxiv": "1008.2182",
+        "url": "",
+        "note": "",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "title": "Conference Proceedings",
+      "items": [
+       {
+        "key": "kaeonikhom2014dbi",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "N. Yongram",
+          "me": false
+         }
+        ],
+        "title": "Observational Constraints on DBI Dark Energy Coupling with Dark Matter",
+        "venue": "Proceedings of the 9th Annual Conference of the Thai Physics Society: Siam Physics Congress 2014, Rajamangala University of Technology Isan, Nakhon Ratchasima, Thailand, 26–29 March 2014",
+        "year": "2014",
+        "doi": "",
+        "arxiv": "",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
+        "key": "kaeonikhom2011latetime",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         }
+        ],
+        "title": "Late-time Equation of State of Phantom Power-law Cosmology",
+        "venue": "Proceedings of the 6th Annual Conference of the Thai Physics Society: Siam Physics Congress 2011, Pattaya, Chonburi, Thailand, 23–26 March 2011",
+        "year": "2011",
+        "doi": "",
+        "arxiv": "",
+        "url": "",
+        "note": "",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "grants",
+    "title": "Grants, Scholarships and Awards",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "when": "2018–2022",
+        "title": "Royal Thai Government Scholarship",
+        "sub": "",
+        "place": "",
+        "lines": [],
+        "highlight": true,
+        "link": "",
+        "idx": 0
+       },
+       {
+        "when": "2010–2011",
+        "title": "Graduate Assistantship",
+        "sub": "Thailand Center of Excellence in Physics (ThEP)",
+        "place": "",
+        "lines": [
+         "120,000 THB"
+        ],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "2002–2003",
+        "title": "Studentship of the Promotion of Science and Mathematics Talented Teachers Programme (PSMT)",
+        "sub": "Institute for the Promotion of Teaching Science and Technology (IPST)",
+        "place": "",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "activities",
+    "title": "Talks and Activities",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": "Talks",
+      "items": [
+       {
+        "when": "15–16 Dec 2023",
+        "title": "Cosmology with Computations Workshop: CLASS, MontePython, and GetDist",
+        "sub": "Hansanan Hotel",
+        "place": "Phitsanulok, Thailand",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       },
+       {
+        "when": "20 Jul 2023",
+        "title": "Interacting vacuum energy, observations and tensions",
+        "sub": "Institute for Fundamental Study (online)",
+        "place": "",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "15 May – 3 Jun 2023",
+        "title": "Cosmological perturbations",
+        "sub": "Department of Physics, Khon Kaen University",
+        "place": "Khon Kaen, Thailand",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 0
+       }
+      ]
+     },
+     {
+      "title": "Conferences Attended",
+      "items": [
+       {
+        "when": "10–14 Jun 2024",
+        "title": "CosmoGravitas: 1st International Conference on Cosmology and Gravitation",
+        "sub": "42C Chic Hotel",
+        "place": "Nakhon Sawan, Thailand",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 11
+       },
+       {
+        "when": "4–15 Jul 2022",
+        "title": "Summer School on Cosmology 2022",
+        "sub": "Kastler Lecture Hall, ICTP",
+        "place": "Trieste, Italy",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 10
+       },
+       {
+        "when": "16–17 May 2022",
+        "title": "UKCosmo meeting 2022",
+        "sub": "Herschel Building, Newcastle University",
+        "place": "Newcastle, UK",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 9
+       },
+       {
+        "when": "15–20 Dec 2019",
+        "title": "Texas Symposium 2019",
+        "sub": "University of Portsmouth",
+        "place": "Portsmouth, UK",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 8
+       },
+       {
+        "when": "21–31 Jul 2019",
+        "title": "The Tah Poe School on Cosmology V",
+        "sub": "",
+        "place": "Sukhothai, Thailand",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 7
+       },
+       {
+        "when": "18 Jun 2019",
+        "title": "Faculty of Technology Research and Innovation Conference",
+        "sub": "Portland Building, University of Portsmouth",
+        "place": "Portsmouth, UK",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 6
+       },
+       {
+        "when": "2 May 2019",
+        "title": "UKCosmo meeting 2019",
+        "sub": "Centre for Mathematical Sciences, University of Cambridge",
+        "place": "Cambridge, UK",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 5
+       },
+       {
+        "when": "1 May 2019",
+        "title": "Celebration for Anne-Christine Davis",
+        "sub": "Centre for Mathematical Sciences, University of Cambridge",
+        "place": "Cambridge, UK",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 4
+       },
+       {
+        "when": "4–5 Apr 2019",
+        "title": "From Infinity to Zero, SEPnet Student-led Conference",
+        "sub": "University of Southampton",
+        "place": "Southampton, UK",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 3
+       }
+      ]
+     },
+     {
+      "title": "Outreach",
+      "items": [
+       {
+        "when": "29 Jan 2020",
+        "title": "The Stargazing Night",
+        "sub": "Portsmouth Historic Dockyard",
+        "place": "Portsmouth, UK",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 12
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "languages",
+    "title": "Languages",
+    "kind": "pairs",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "key": "Thai",
+        "value": "Good",
+        "idx": 0
+       },
+       {
+        "key": "English",
+        "value": "Good",
+        "idx": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skills",
+    "title": "Computer Skills",
+    "kind": "pairs",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "key": "Programming",
+        "value": "Fortran, C, Python, LaTeX",
+        "idx": 0
+       },
+       {
+        "key": "Software",
+        "value": "Mathematica",
+        "idx": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "updated": "Nov 2026",
+  "pdf": {
+   "full": "cv-en-full.pdf",
+   "short": "cv-en-short.pdf"
+  },
+  "accent": "#1d4e89",
+  "accent_dark": "#99afca"
+ },
+ "th": {
+  "lang": "th",
+  "profile": "full",
+  "private": false,
+  "sep": " ",
+  "labels": {
+   "education": "ประวัติการศึกษา",
+   "positions": "ประวัติการทำงาน",
+   "teaching": "การสอน",
+   "publications": "ผลงานวิชาการ",
+   "grants": "ทุนและรางวัล",
+   "activities": "การบรรยายและกิจกรรมวิชาการ",
+   "languages": "ภาษา",
+   "skills": "ทักษะคอมพิวเตอร์",
+   "references": "บุคคลอ้างอิง",
+   "journal": "บทความวารสาร",
+   "conference": "บทความในการประชุมวิชาการ",
+   "preprint": "บทความก่อนตีพิมพ์ (preprint)",
+   "book": "หนังสือและบทในหนังสือ",
+   "thesis": "วิทยานิพนธ์",
+   "other": "ผลงานอื่น ๆ",
+   "talk": "การบรรยาย",
+   "workshop": "การจัดอบรมเชิงปฏิบัติการ",
+   "conferences": "การเข้าร่วมประชุมวิชาการ",
+   "outreach": "กิจกรรมเผยแพร่ความรู้สู่สาธารณะ",
+   "service": "บริการวิชาการ",
+   "thesis_label": "วิทยานิพนธ์",
+   "supervisors": "อาจารย์ที่ปรึกษา",
+   "email": "อีเมล",
+   "updated": "ปรับปรุงล่าสุด",
+   "page": "หน้า",
+   "undergrad": "ปริญญาตรี",
+   "postgrad": "บัณฑิตศึกษา",
+   "show_cv": "แสดง CV ฉบับเต็ม",
+   "hide_cv": "ซ่อน CV",
+   "download": "ดาวน์โหลด PDF",
+   "full": "ฉบับเต็ม",
+   "short": "ฉบับย่อ"
+  },
+  "person": {
+   "name": "จักรกฤษ แก้วนิคม",
+   "title": "อาจารย์ประจำสาขาวิชาฟิสิกส์",
+   "affiliation": "คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏเชียงใหม่ จังหวัดเชียงใหม่",
+   "address": "",
+   "birthdate": "",
+   "summary": "",
+   "contacts": [
+    {
+     "kind": "email",
+     "text": "chakkrit_kae@g.cmru.ac.th",
+     "url": "mailto:chakkrit_kae@g.cmru.ac.th"
+    },
+    {
+     "kind": "website",
+     "text": "https://kaeonikc.github.io/",
+     "url": "https://kaeonikc.github.io/"
+    },
+    {
+     "kind": "link",
+     "text": "GitHub",
+     "url": "https://github.com/kaeonikc"
+    }
+   ]
+  },
+  "sections": [
+   {
+    "id": "education",
+    "title": "ประวัติการศึกษา",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "when": "2562–2566",
+        "title": "ปริญญาเอก (Ph.D.) สาขาจักรวาลวิทยา",
+        "sub": "Institute of Cosmology and Gravitation, University of Portsmouth",
+        "place": "พอร์ตสมัท สหราชอาณาจักร",
+        "lines": [
+         "วิทยานิพนธ์: Interacting Vacuum Cosmology",
+         "อาจารย์ที่ปรึกษา: Hooshyar Assadullahi, David Wands, Jascha Schewtschenko"
+        ],
+        "highlight": true,
+        "link": "",
+        "idx": 0
+       },
+       {
+        "when": "2552–2554",
+        "title": "วิทยาศาสตรมหาบัณฑิต (ฟิสิกส์)",
+        "sub": "ภาควิชาฟิสิกส์ คณะวิทยาศาสตร์ มหาวิทยาลัยนเรศวร",
+        "place": "จังหวัดพิษณุโลก",
+        "lines": [
+         "วิทยานิพนธ์: Dark Energy from Single Scalar Field Models",
+         "อาจารย์ที่ปรึกษา: Burin Gumjudpai",
+         "with M.TP. from The Institute for Fundamental Study"
+        ],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "2545–2549",
+        "title": "วิทยาศาสตรบัณฑิต (ฟิสิกส์)",
+        "sub": "ภาควิชาฟิสิกส์ คณะวิทยาศาสตร์ มหาวิทยาลัยนเรศวร",
+        "place": "จังหวัดพิษณุโลก",
+        "lines": [
+         "โครงงานพิเศษ: Variational Principle Approach to General Relativity",
+         "อาจารย์ที่ปรึกษา: Burin Gumjudpai"
+        ],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "positions",
+    "title": "ประวัติการทำงาน",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "when": "2555–ปัจจุบัน",
+        "title": "อาจารย์ประจำสาขาวิชาฟิสิกส์",
+        "sub": "มหาวิทยาลัยราชภัฏเชียงใหม่",
+        "place": "จังหวัดเชียงใหม่",
+        "lines": [],
+        "highlight": true,
+        "link": "",
+        "idx": 0
+       },
+       {
+        "when": "2552–2554",
+        "title": "ผู้ช่วยวิจัยด้านจักรวาลวิทยา",
+        "sub": "The Institute for Fundamental Study, Naresuan University",
+        "place": "จังหวัดพิษณุโลก",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "2552–2553",
+        "title": "ผู้ช่วยสอนปฏิบัติการฟิสิกส์เบื้องต้น",
+        "sub": "ภาควิชาฟิสิกส์ มหาวิทยาลัยนเรศวร",
+        "place": "จังหวัดพิษณุโลก",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       },
+       {
+        "when": "2550–2552",
+        "title": "ครูผู้สอนฟิสิกส์ คณิตศาสตร์ และวิทยาศาสตร์ทั่วไป",
+        "sub": "โรงเรียนสาธิตมหาวิทยาลัยนเรศวร",
+        "place": "จังหวัดพิษณุโลก",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 3
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "publications",
+    "title": "ผลงานวิชาการ",
+    "kind": "pubs",
+    "groups": [
+     {
+      "title": "บทความวารสาร",
+      "items": [
+       {
+        "key": "kaeonikhom2023observational",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "H. Assadullahi",
+          "me": false
+         },
+         {
+          "name": "J. Schewtschenko",
+          "me": false
+         },
+         {
+          "name": "D. Wands",
+          "me": false
+         }
+        ],
+        "title": "Observational constraints on interacting vacuum energy with linear interactions",
+        "venue": "JCAP 01, 042",
+        "year": "2023",
+        "doi": "10.1088/1475-7516/2023/01/042",
+        "arxiv": "2210.05363",
+        "url": "",
+        "note": "",
+        "highlight": true
+       },
+       {
+        "key": "kaeonikhom2020qualitative",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "P. Rangdee",
+          "me": false
+         },
+         {
+          "name": "H. Assadullahi",
+          "me": false
+         },
+         {
+          "name": "B. Gumjudpai",
+          "me": false
+         },
+         {
+          "name": "J. A. Schewtschenko",
+          "me": false
+         },
+         {
+          "name": "D. Wands",
+          "me": false
+         }
+        ],
+        "title": "Qualitative dynamics of interacting vacuum cosmologies",
+        "venue": "Phys. Rev. D 102, 123519",
+        "year": "2020",
+        "doi": "10.1103/PhysRevD.102.123519",
+        "arxiv": "2007.12181",
+        "url": "",
+        "note": "",
+        "highlight": true
+       },
+       {
+        "key": "kaeonikhom2018redshift",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "T. Chantavat",
+          "me": false
+         }
+        ],
+        "title": "Redshift-space distortion from dynamical dark energy with time-dependent Lagrangian perturbation theory",
+        "venue": "Phys. Rev. D 98, 083534",
+        "year": "2018",
+        "doi": "10.1103/PhysRevD.98.083534",
+        "arxiv": "1810.11838",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
+        "key": "kaeonikhom2012dynamics",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "D. Singleton",
+          "me": false
+         },
+         {
+          "name": "S. V. Sushkov",
+          "me": false
+         },
+         {
+          "name": "N. Yongram",
+          "me": false
+         }
+        ],
+        "title": "Dynamics of Dirac-Born-Infeld dark energy interacting with dark matter",
+        "venue": "Phys. Rev. D 86, 124049",
+        "year": "2012",
+        "doi": "10.1103/PhysRevD.86.124049",
+        "arxiv": "1209.5219",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
+        "key": "kaeonikhom2011observational",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "B. Gumjudpai",
+          "me": false
+         },
+         {
+          "name": "E. N. Saridakis",
+          "me": false
+         }
+        ],
+        "title": "Observational constraints on phantom power-law cosmology",
+        "venue": "Phys. Lett. B 695, 45",
+        "year": "2011",
+        "doi": "10.1016/j.physletb.2010.11.047",
+        "arxiv": "1008.2182",
+        "url": "",
+        "note": "",
+        "highlight": false
+       }
+      ]
+     },
+     {
+      "title": "บทความในการประชุมวิชาการ",
+      "items": [
+       {
+        "key": "kaeonikhom2014dbi",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         },
+         {
+          "name": "N. Yongram",
+          "me": false
+         }
+        ],
+        "title": "Observational Constraints on DBI Dark Energy Coupling with Dark Matter",
+        "venue": "Proceedings of the 9th Annual Conference of the Thai Physics Society: Siam Physics Congress 2014, Rajamangala University of Technology Isan, Nakhon Ratchasima, Thailand, 26–29 March 2014",
+        "year": "2014",
+        "doi": "",
+        "arxiv": "",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
+        "key": "kaeonikhom2011latetime",
+        "authors": [
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         }
+        ],
+        "title": "Late-time Equation of State of Phantom Power-law Cosmology",
+        "venue": "Proceedings of the 6th Annual Conference of the Thai Physics Society: Siam Physics Congress 2011, Pattaya, Chonburi, Thailand, 23–26 March 2011",
+        "year": "2011",
+        "doi": "",
+        "arxiv": "",
+        "url": "",
+        "note": "",
+        "highlight": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "grants",
+    "title": "ทุนและรางวัล",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "when": "2561–2565",
+        "title": "ทุนรัฐบาลไทย",
+        "sub": "",
+        "place": "",
+        "lines": [],
+        "highlight": true,
+        "link": "",
+        "idx": 0
+       },
+       {
+        "when": "2553–2554",
+        "title": "ทุนผู้ช่วยวิจัยระดับบัณฑิตศึกษา",
+        "sub": "ศูนย์ความเป็นเลิศด้านฟิสิกส์ (ThEP)",
+        "place": "",
+        "lines": [
+         "120,000 บาท"
+        ],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "2545–2546",
+        "title": "ทุนโครงการส่งเสริมการผลิตครูที่มีความสามารถพิเศษทางวิทยาศาสตร์และคณิตศาสตร์ (สควค.)",
+        "sub": "สถาบันส่งเสริมการสอนวิทยาศาสตร์และเทคโนโลยี (สสวท.)",
+        "place": "",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "activities",
+    "title": "การบรรยายและกิจกรรมวิชาการ",
+    "kind": "entries",
+    "groups": [
+     {
+      "title": "การบรรยาย",
+      "items": [
+       {
+        "when": "15–16 ธ.ค. 2566",
+        "title": "Cosmology with Computations Workshop: CLASS, MontePython, and GetDist",
+        "sub": "Hansanan Hotel",
+        "place": "จังหวัดพิษณุโลก",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 2
+       },
+       {
+        "when": "20 ก.ค. 2566",
+        "title": "Interacting vacuum energy, observations and tensions",
+        "sub": "Institute for Fundamental Study (online)",
+        "place": "",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 1
+       },
+       {
+        "when": "15 พ.ค. – 3 มิ.ย. 2566",
+        "title": "Cosmological perturbations",
+        "sub": "ภาควิชาฟิสิกส์ มหาวิทยาลัยขอนแก่น",
+        "place": "จังหวัดขอนแก่น",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 0
+       }
+      ]
+     },
+     {
+      "title": "การเข้าร่วมประชุมวิชาการ",
+      "items": [
+       {
+        "when": "10–14 มิ.ย. 2567",
+        "title": "CosmoGravitas: 1st International Conference on Cosmology and Gravitation",
+        "sub": "42C Chic Hotel",
+        "place": "จังหวัดนครสวรรค์",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 11
+       },
+       {
+        "when": "4–15 ก.ค. 2565",
+        "title": "Summer School on Cosmology 2022",
+        "sub": "Kastler Lecture Hall, ICTP",
+        "place": "ตรีเยสเต อิตาลี",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 10
+       },
+       {
+        "when": "16–17 พ.ค. 2565",
+        "title": "UKCosmo meeting 2022",
+        "sub": "Herschel Building, Newcastle University",
+        "place": "นิวคาสเซิล สหราชอาณาจักร",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 9
+       },
+       {
+        "when": "15–20 ธ.ค. 2562",
+        "title": "Texas Symposium 2019",
+        "sub": "University of Portsmouth",
+        "place": "พอร์ตสมัท สหราชอาณาจักร",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 8
+       },
+       {
+        "when": "21–31 ก.ค. 2562",
+        "title": "The Tah Poe School on Cosmology V",
+        "sub": "",
+        "place": "จังหวัดสุโขทัย",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 7
+       },
+       {
+        "when": "18 มิ.ย. 2562",
+        "title": "Faculty of Technology Research and Innovation Conference",
+        "sub": "Portland Building, University of Portsmouth",
+        "place": "พอร์ตสมัท สหราชอาณาจักร",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 6
+       },
+       {
+        "when": "2 พ.ค. 2562",
+        "title": "UKCosmo meeting 2019",
+        "sub": "Centre for Mathematical Sciences, University of Cambridge",
+        "place": "เคมบริดจ์ สหราชอาณาจักร",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 5
+       },
+       {
+        "when": "1 พ.ค. 2562",
+        "title": "Celebration for Anne-Christine Davis",
+        "sub": "Centre for Mathematical Sciences, University of Cambridge",
+        "place": "เคมบริดจ์ สหราชอาณาจักร",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 4
+       },
+       {
+        "when": "4–5 เม.ย. 2562",
+        "title": "From Infinity to Zero, SEPnet Student-led Conference",
+        "sub": "University of Southampton",
+        "place": "เซาแทมป์ตัน สหราชอาณาจักร",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 3
+       }
+      ]
+     },
+     {
+      "title": "กิจกรรมเผยแพร่ความรู้สู่สาธารณะ",
+      "items": [
+       {
+        "when": "29 ม.ค. 2563",
+        "title": "The Stargazing Night",
+        "sub": "Portsmouth Historic Dockyard",
+        "place": "พอร์ตสมัท สหราชอาณาจักร",
+        "lines": [],
+        "highlight": false,
+        "link": "",
+        "idx": 12
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "languages",
+    "title": "ภาษา",
+    "kind": "pairs",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "key": "ภาษาไทย",
+        "value": "ดี",
+        "idx": 0
+       },
+       {
+        "key": "ภาษาอังกฤษ",
+        "value": "ดี",
+        "idx": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skills",
+    "title": "ทักษะคอมพิวเตอร์",
+    "kind": "pairs",
+    "groups": [
+     {
+      "title": null,
+      "items": [
+       {
+        "key": "การเขียนโปรแกรม",
+        "value": "Fortran, C, Python, LaTeX",
+        "idx": 0
+       },
+       {
+        "key": "ซอฟต์แวร์",
+        "value": "Mathematica",
+        "idx": 1
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "updated": "พ.ย. 2569",
+  "pdf": {
+   "full": "cv-th-full.pdf",
+   "short": "cv-th-short.pdf"
+  },
+  "accent": "#1d4e89",
+  "accent_dark": "#99afca"
+ }
+}

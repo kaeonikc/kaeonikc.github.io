@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $cv := partial "cv-data.html" . }}
+<article class="wrap article about">
+  <header class="article-header"><h1>{{ .Title }}</h1></header>
+  <div class="about-grid">
+    <div class="prose content">{{ partial "content.html" . }}</div>
+    {{- with $cv }}
+    <aside class="profile-card" aria-label="{{ i18n "contact" }}">
+      <p class="profile-name">{{ .person.name }}</p>
+      <p class="profile-role">{{ .person.title }}</p>
+      <p class="profile-aff">{{ .person.affiliation }}</p>
+      <ul class="profile-links">
+        {{- range .person.contacts }}{{ if ne .kind "website" }}
+        <li><a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} rel="noopener"{{ end }}>{{ if eq .kind "email" }}{{ .text }}{{ else }}{{ .text }}{{ end }}</a></li>
+        {{- end }}{{ end }}
+        <li><a href="{{ (site.GetPage "/cv").RelPermalink }}">{{ i18n "cv" }}</a> · <a href="{{ (site.GetPage "/publications").RelPermalink }}">{{ i18n "publications" }}</a></li>
+      </ul>
+    </aside>
+    {{- end }}
+  </div>
+</article>
+{{ end }}

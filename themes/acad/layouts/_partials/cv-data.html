@@ -1,0 +1,2 @@
+{{- /* This language's CV document from data/cv.json (written by `cv build --site`), or nil. */ -}}
+{{- return (index (hugo.Data.cv | default dict) site.Language.Lang) }}

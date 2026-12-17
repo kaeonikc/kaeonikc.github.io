@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{- $cv := partial "cv-data.html" . }}
+<div class="wrap prose cv-page">
+  <h1>{{ .Title }}</h1>
+  {{- with $cv }}
+  <div class="cv-person">
+    <p class="cv-name">{{ .person.name }}</p>
+    <p class="muted">{{ .person.title }}{{ with .person.affiliation }}<br>{{ . }}{{ end }}</p>
+  </div>
+  {{- end }}
+  {{ .Content }}
+  {{- partial "cv-downloads.html" . }}
+  {{- with $cv }}
+  {{- $sep := .sep }}{{ $L := .labels }}
+  <details class="cv-full">
+    <summary class="button button-quiet"><span class="cv-show">{{ $L.show_cv }}</span><span class="cv-hide">{{ $L.hide_cv }}</span></summary>
+    {{- range .sections }}
+      {{- $kind := .kind }}
+      <section class="cv-section" id="cv-{{ .id }}">
+        <h2>{{ .title }}</h2>
+        {{- range .groups }}
+          {{- with .title }}<h3>{{ . }}</h3>{{ end }}
+          {{- if eq $kind "pubs" }}
+            {{- partial "cv-pubs.html" (dict "items" .items "numbered" true) }}
+          {{- else if eq $kind "pairs" }}
+            <dl class="cv-pairs">{{ range .items }}<dt>{{ .key }}</dt><dd>{{ .value }}</dd>{{ end }}</dl>
+          {{- else }}
+            <ol class="cv-entries">
+            {{- range .items }}
+              <li class="cv-entry">
+                <span class="cv-when">{{ .when }}</span>
+                <div class="cv-what">
+                  <span class="cv-title">{{ if .link }}<a href="{{ .link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</span>
+                  {{- if or .sub .place }}<span class="cv-sub">{{ .sub }}{{ if and .sub .place }}{{ $sep }}{{ end }}{{ .place }}</span>{{ end }}
+                  {{- range .lines }}<span class="cv-line">{{ . }}</span>{{ end }}
+                </div>
+              </li>
+            {{- end }}
+            </ol>
+          {{- end }}
+        {{- end }}
+      </section>
+    {{- end }}
+  </details>
+  {{- else }}
+  <p class="muted">{{ i18n "cvMissing" }}</p>
+  {{- end }}
+</div>
+{{ end }}
