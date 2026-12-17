@@ -1,0 +1,19 @@
+{{- /* "Linked from": pages (any language) whose source links to this page by [[slug]], (slug) or its path. */ -}}
+{{- $me := . }}
+{{- $slug := path.Base .Path }}
+{{- $pats := slice (printf "[[%s]]" $slug) (printf "[[%s|" $slug) (printf "](%s)" $slug) (printf "](%s#" $slug) (printf "](%s)" .Path) (printf "](%s/)" .Path) (printf "](%s)" .RelPermalink) }}
+{{- $mine := slice .Path }}{{ range .Translations }}{{ $mine = $mine | append .Path }}{{ end }}
+{{- $all := slice }}
+{{- range hugo.Sites }}{{ range .RegularPages }}
+  {{- if not (in $mine .Path) }}
+    {{- $src := .RawContent }}{{ $hit := false }}
+    {{- range $pats }}{{ if strings.Contains $src . }}{{ $hit = true }}{{ end }}{{ end }}
+    {{- if $hit }}{{ $all = $all | append . }}{{ end }}
+  {{- end }}
+{{- end }}{{ end }}
+{{- with partial "collapse-translations.html" $all }}
+<aside class="backlinks" aria-labelledby="backlinks-title">
+  <h2 id="backlinks-title" class="backlinks-title">{{ i18n "linkedFrom" }}</h2>
+  <ul>{{ range sort . "Title" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "lang-badge.html" . }}{{ with .RawSummary }} <span class="muted">— {{ . }}</span>{{ end }}</li>{{ end }}</ul>
+</aside>
+{{- end }}

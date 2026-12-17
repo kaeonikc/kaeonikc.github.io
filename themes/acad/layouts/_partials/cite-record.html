@@ -1,0 +1,2 @@
+{{- /* Look up key . in data/refs.json; register it on the page. Returns dict or nil. */ -}}
+{{- return (index (hugo.Data.refs | default dict) .) }}

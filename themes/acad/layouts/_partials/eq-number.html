@@ -1,0 +1,4 @@
+{{- /* Number of label .label on page .page, or 0. */ -}}
+{{- $n := 0 }}
+{{- range $i, $l := partial "eq-labels.html" .page }}{{ if and (eq $n 0) (eq $l $.label) }}{{ $n = add $i 1 }}{{ end }}{{ end }}
+{{- return $n }}

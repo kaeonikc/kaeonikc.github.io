@@ -1,0 +1,10 @@
+{{- /* {{< citet "key" >}} -> Riess et al. (2022) */ -}}
+{{- $k := trim (.Get 0) " " }}
+{{- $cites := .Page.Store.Get "cites" | default slice }}
+{{- if not (in $cites $k) }}{{ .Page.Store.Set "cites" ($cites | append $k) }}{{ end }}
+{{- with partial "cite-record.html" $k -}}
+<a href="#ref-{{ $k }}" class="cite">{{ partial "cite-authors.html" . }} ({{ .year }}{{ with $.Get 1 }}, {{ . }}{{ end }})</a>
+{{- else }}
+{{- warnf "Unknown citation key %q in %s" $k $.Page.File.Path -}}
+<span class="cite cite-missing">{{ $k }}?</span>
+{{- end -}}

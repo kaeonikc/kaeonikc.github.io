@@ -115,6 +115,39 @@ h2 .count{font-family:var(--font-body);font-size:.8rem;font-weight:400;color:var
 .course-meta{display:block;font-size:1rem;font-variant-caps:all-small-caps;letter-spacing:var(--tracking-caps)}
 .course-list .summary{margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
 
+/* equations, citations, references, backlinks, wiki-links (P1.3) */
+.eq{scroll-margin-top:1rem}
+.eq:target .katex-display{background:var(--surface)}
+a.eqref,a.cite{text-decoration:none}
+a.eqref:hover,a.cite:hover{text-decoration:underline}
+.cite-missing,.eqref-missing{color:var(--danger)}
+a.wikilink{text-decoration-style:dotted}
+.references,.backlinks{margin-top:3rem;padding-top:.5rem;border-top:1px solid var(--rule);font-size:.92rem}
+.references-title,.backlinks-title{font-size:1.1rem;border:0;margin:1rem 0 .6rem;padding:0}
+html[lang="en"] .references-title,html[lang="en"] .backlinks-title{font-variant-caps:all-small-caps;letter-spacing:var(--tracking-caps);font-size:1.25rem}
+.numbered .content ~ .references h2::before,.numbered .content ~ .backlinks h2::before{content:none}
+.references ol{padding-left:1.4em}
+.references li{margin-bottom:.45em;line-height:1.55}
+.references li:target{background:var(--surface)}
+.ref-title{color:var(--heading)}
+.backlinks ul{list-style:none;padding:0;margin:0}
+.backlinks li{padding:.3rem 0}
+.backlinks li a{font-family:var(--font-heading);font-weight:var(--fw-heading);color:var(--heading);text-decoration:none}
+.backlinks li a:hover{color:var(--accent)}
+
+/* sidenotes: hidden by default; shown in the right margin on wide screens */
+.sidenote{display:none}
+.footnote-ref{text-decoration:none;font-weight:600}
+@media (min-width:80rem){
+  .has-sidenotes .footnotes{display:none}
+  .has-sidenotes .sidenote{display:block;float:right;clear:right;width:14rem;margin-right:-17rem;margin-top:.2rem;margin-bottom:1rem;position:relative;font-size:.82rem;line-height:1.5;color:var(--muted);text-align:left}
+  .sidenote-num{font-weight:600;color:var(--accent);margin-right:.35rem}
+  .sidenote-p{display:inline}.sidenote-p+.sidenote-p::before{content:"";display:block;margin-top:.4em}
+  .sidenote .katex{font-size:1em}
+  .article.has-toc.has-sidenotes .toc{grid-column:1;grid-row:auto;position:static;border:1px solid var(--rule);border-radius:var(--radius);margin:0 0 2rem}
+}
+.article.has-toc .references,.article.has-toc .backlinks{grid-column:1}
+
 /* academic blocks */
 .block{border-left:3px solid var(--accent);background:var(--surface);padding:.7em 1em;border-radius:0}
 .block>:last-child{margin-bottom:0}

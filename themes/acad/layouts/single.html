@@ -9,9 +9,11 @@
   {{- if and (.Params.toc | default (gt .WordCount 400)) .TableOfContents }}
   <nav class="toc" aria-label="{{ i18n "contents" }}"><p class="toc-title">{{ i18n "contents" }}</p>{{ .TableOfContents }}</nav>
   {{- end }}
-  <div class="prose content">{{ .Content }}</div>
+  <div class="prose content">{{ partial "content.html" . }}</div>
+  {{- partial "references.html" . }}
+  {{- if in (slice "notes" "blog") .Section }}{{ partial "backlinks.html" . }}{{ end }}
   {{- with .GetTerms "tags" }}
-  <footer class="article-footer"><span class="muted">{{ i18n "tags" }}:</span>{{ range . }} <a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</footer>
+  <footer class="article-footer"><span class="muted">{{ i18n "tags" }}:</span>{{ range . }} <a class="tag" href="{{ .RelPermalink }}">#{{ path.Base .Path }}</a>{{ end }}</footer>
   {{- end }}
 </article>
 {{ end }}

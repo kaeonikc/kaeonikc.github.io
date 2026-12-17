@@ -1,0 +1,8 @@
+{{- /* All \label{...} keys in display math of page ., in order (cached per page). */ -}}
+{{- $labels := .Store.Get "eqLabels" }}
+{{- if not $labels }}
+  {{- $labels = slice }}
+  {{- range findRESubmatch `\\label\{([^}]+)\}` .RawContent -1 }}{{ $labels = $labels | append (index . 1) }}{{ end }}
+  {{- .Store.Set "eqLabels" $labels }}
+{{- end }}
+{{- return $labels }}

@@ -1,0 +1,13 @@
+{{- /* .Content with [[slug]] / [[slug|text]] wiki-links resolved. Unknown slugs stay as written (kb check reports them). */ -}}
+{{- $c := string .Content }}
+{{- range findRESubmatch `\[\[([A-Za-z0-9][A-Za-z0-9/_-]*)(?:\|([^\]\n]+))?\]\]` $c -1 }}
+  {{- $whole := index . 0 }}{{ $slug := index . 1 }}{{ $text := index . 2 }}
+  {{- with partial "find-by-slug.html" $slug }}
+    {{- $label := $text | default .LinkTitle }}
+    {{- $badge := cond (ne .Language.Lang site.Language.Lang) (printf ` <span class="lang-badge">%s</span>` (upper .Language.Lang)) "" }}
+    {{- $c = replace $c $whole (printf `<a class="wikilink" href="%s">%s</a>%s` .RelPermalink $label $badge) }}
+  {{- end }}
+{{- end }}
+{{- /* keep punctuation on the same line as preceding inline math */ -}}
+{{- $c = replaceRE `(</span></span></span>)([,.;:!?)])` "${1}⁠${2}" $c }}
+{{- return ($c | safeHTML) }}

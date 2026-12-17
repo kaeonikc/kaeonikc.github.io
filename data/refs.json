@@ -1,0 +1,58 @@
+{
+ "riess2022": {
+  "type": "article",
+  "authors": [
+   {
+    "family": "Riess",
+    "given": "Adam G."
+   },
+   {
+    "family": "Yuan",
+    "given": "Wenlong"
+   },
+   {
+    "family": "Macri",
+    "given": "Lucas M."
+   },
+   {
+    "family": "Scolnic",
+    "given": "Dan"
+   }
+  ],
+  "title": "A Comprehensive Measurement of the Local Value of the Hubble Constant",
+  "year": "2022",
+  "journal": "The Astrophysical Journal Letters",
+  "volume": "934",
+  "number": "1",
+  "pages": "L7",
+  "doi": "10.3847/2041-8213/ac5c5b",
+  "eprint": "2112.04510"
+ },
+ "planck2018": {
+  "type": "article",
+  "authors": [
+   {
+    "family": "Planck Collaboration",
+    "given": ""
+   }
+  ],
+  "title": "Planck 2018 results. VI. Cosmological parameters",
+  "year": "2020",
+  "journal": "Astronomy & Astrophysics",
+  "volume": "641",
+  "pages": "A6",
+  "doi": "10.1051/0004-6361/201833910"
+ },
+ "weinberg2008": {
+  "type": "book",
+  "authors": [
+   {
+    "family": "Weinberg",
+    "given": "Steven"
+   }
+  ],
+  "title": "Cosmology",
+  "year": "2008",
+  "publisher": "Oxford University Press"
+ }
+}

@@ -1,0 +1,6 @@
+{{- /* Page whose content path ends in /<slug> (slug may be "topic/name"); current language first. */ -}}
+{{- $slug := strings.TrimSuffix "/" (strings.TrimPrefix "/" .) }}
+{{- $hit := false }}
+{{- range site.RegularPages }}{{ if and (not $hit) (or (eq .Path (printf "/%s" $slug)) (strings.HasSuffix .Path (printf "/%s" $slug))) }}{{ $hit = . }}{{ end }}{{ end }}
+{{- if not $hit }}{{ range hugo.Sites }}{{ range .RegularPages }}{{ if and (not $hit) (strings.HasSuffix .Path (printf "/%s" $slug)) }}{{ $hit = . }}{{ end }}{{ end }}{{ end }}{{ end }}
+{{- return $hit }}

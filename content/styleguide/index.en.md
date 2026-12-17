@@ -35,7 +35,7 @@ Mixed line: the scale factor (ตัวประกอบสเกล) $a(t)$ gr
 Inline $E = mc^2$ and a numbered display equation:
 
 $$
-H^2 = \left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{k c^2}{a^2} + \frac{\Lambda c^2}{3} \tag{1}
+H^2 = \left(\frac{\dot a}{a}\right)^2 = \frac{8\pi G}{3}\rho - \frac{k c^2}{a^2} + \frac{\Lambda c^2}{3} \label{eq:friedmann}
 $$
 
 An aligned derivation:
@@ -72,6 +72,16 @@ $$
 
 > A plain blockquote, for quotations from other authors.
 
+## Cross-references, citations and links
+
+A labelled equation:
+
+$$
+\nabla_\mu T^{\mu\nu} = 0 \label{eq:conservation}
+$$
+
+Equation $\eqref{eq:conservation}$ is local energy–momentum conservation; $\ref{eq:conservation}$ without brackets also works. A citation {{< cite "weinberg2008" >}}, two at once {{< cite "riess2022,planck2018" >}}, one in the sentence: {{< citet "weinberg2008" "ch. 1" >}}. A wiki-link [[basic-python]], one with its own text [[basic-python|Python basics]], and a slug link to [a section](basic-python#installation). A second footnote sits in the margin on wide screens.[^2]
+
 ## Code and tables
 
 ```python
@@ -90,4 +100,5 @@ H = H0 * np.sqrt(Om / a**3 + OL)
 
 {{< figure src="/apple-touch-icon.png" alt="CK monogram" caption="Figure 1. An image with a caption." width="120" >}}
 
-[^1]: Footnotes collect at the end of the page.
+[^1]: Footnotes collect at the end of the page, or in the margin on wide screens.
+[^2]: Sidenotes can hold math, $E = mc^2$, and *emphasis*.

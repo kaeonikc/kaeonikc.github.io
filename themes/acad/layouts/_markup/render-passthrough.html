@@ -1,9 +1,33 @@
-{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") "throwOnError" true }}
-{{- with try (transform.ToMath .Inner $opts) }}
-  {{- with .Err }}
-    {{- errorf "Math error in %s: %s (input: %q)" $.Page.File.Path . $.Inner }}
+{{- /* Math via KaTeX at build time.
+   Display: \label{key} -> numbered (\tag{n}) with anchor #eq-key.
+   Inline:  $\eqref{key}$ -> "(n)" link, $\ref{key}$ -> "n" link. */ -}}
+{{- $inner := trim .Inner " \n\t" }}
+{{- $ref := findRESubmatch `^\\(eqref|ref)\{([^}]+)\}$` $inner 1 }}
+{{- if and (eq .Type "inline") $ref }}
+  {{- $kind := index (index $ref 0) 1 }}{{ $key := index (index $ref 0) 2 }}
+  {{- $n := partial "eq-number.html" (dict "page" .Page "label" $key) }}
+  {{- if $n }}
+    <a class="eqref" href="#{{ partial "eq-id.html" $key }}">{{ if eq $kind "eqref" }}({{ $n }}){{ else }}{{ $n }}{{ end }}</a>
   {{- else }}
-    {{- .Value }}
-    {{- $.Page.Store.Set "hasMath" true }}
+    {{- warnf "Unknown equation label %q in %s" $key .Page.File.Path }}<span class="eqref eqref-missing">(??)</span>
+  {{- end }}
+{{- else }}
+  {{- $tex := .Inner }}{{ $id := "" }}
+  {{- if eq .Type "block" }}
+    {{- with findRESubmatch `\\label\{([^}]+)\}` $tex 1 }}
+      {{- $key := index (index . 0) 1 }}
+      {{- $n := partial "eq-number.html" (dict "page" $.Page "label" $key) }}
+      {{- $tex = printf "%s \\tag{%d}" (replaceRE `\\label\{[^}]+\}` "" $tex) $n }}
+      {{- $id = partial "eq-id.html" $key }}
+    {{- end }}
+  {{- end }}
+  {{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") "throwOnError" true }}
+  {{- with try (transform.ToMath $tex $opts) }}
+    {{- with .Err }}
+      {{- errorf "Math error in %s: %s (input: %q)" $.Page.File.Path . $.Inner }}
+    {{- else }}
+      {{- if $id }}<div class="eq" id="{{ $id }}">{{ .Value }}</div>{{ else }}{{ .Value }}{{ end }}
+      {{- $.Page.Store.Set "hasMath" true }}
+    {{- end }}
   {{- end }}
 {{- end -}}

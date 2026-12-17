@@ -1,0 +1,2 @@
+{{- /* "eq:friedmann1" -> "eq-friedmann1" */ -}}
+{{- return printf "eq-%s" (replaceRE `[^A-Za-z0-9_-]+` "-" (strings.TrimPrefix "eq:" .)) }}

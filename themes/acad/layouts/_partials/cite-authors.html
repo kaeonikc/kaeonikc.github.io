@@ -1,0 +1,8 @@
+{{- /* Short author label: Riess / Riess & Yuan / Riess et al. */ -}}
+{{- $a := .authors }}
+{{- $s := "" }}
+{{- if eq (len $a) 0 }}{{ $s = "Anon." }}
+{{- else if eq (len $a) 1 }}{{ $s = (index $a 0).family }}
+{{- else if eq (len $a) 2 }}{{ $s = printf "%s & %s" (index $a 0).family (index $a 1).family }}
+{{- else }}{{ $s = printf "%s %s" (index $a 0).family (i18n "etAl") }}{{ end }}
+{{- return $s }}

@@ -1,0 +1,19 @@
+{{- /* Links: external get rel; bare note slugs ("friedmann-equations", "cosmology/friedmann-equations#setup")
+       and site paths resolve to the page in the current language. */ -}}
+{{- $dest := .Destination }}
+{{- $u := urls.Parse $dest }}
+{{- $href := $dest }}{{ $ext := false }}
+{{- if $u.IsAbs }}
+  {{- $ext = in (slice "http" "https") $u.Scheme }}
+{{- else if and $u.Path (not (strings.HasPrefix $u.Path ".")) (not (findRE `\.[a-zA-Z0-9]{2,5}$` $u.Path)) }}
+  {{- $p := false }}
+  {{- if strings.HasPrefix $u.Path "/" }}{{ $p = site.GetPage $u.Path }}{{ end }}
+  {{- if not $p }}{{ $p = partial "find-by-slug.html" $u.Path }}{{ end }}
+  {{- if $p }}
+    {{- $href = $p.RelPermalink }}{{ with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end }}
+  {{- else if not (strings.HasPrefix $u.Path "/") }}
+    {{- warnf "Link to unknown page %q in %s" $dest .Page.File.Path }}
+  {{- end }}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

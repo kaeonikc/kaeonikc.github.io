@@ -1,0 +1,18 @@
+{{- /* {{< cite "key1,key2" ["p. 5"] >}} -> (Riess et al. 2022; Planck Collaboration 2020, p. 5) */ -}}
+{{- $keys := split (.Get 0) "," }}
+{{- $loc := .Get 1 }}
+{{- $cites := .Page.Store.Get "cites" | default slice }}
+{{- $parts := slice }}
+{{- range $keys }}
+  {{- $k := trim . " " }}
+  {{- with partial "cite-record.html" $k }}
+    {{- $parts = $parts | append (printf `<a href="#ref-%s" class="cite">%s %s</a>` $k (partial "cite-authors.html" .) .year) }}
+  {{- else }}
+    {{- warnf "Unknown citation key %q in %s (run tools/refs/bib2json.py?)" $k $.Page.File.Path }}
+    {{- $parts = $parts | append (printf `<span class="cite cite-missing">%s?</span>` $k) }}
+  {{- end }}
+  {{- if not (in $cites $k) }}{{ $cites = $cites | append $k }}{{ end }}
+{{- end }}
+{{- .Page.Store.Set "cites" $cites -}}
+({{ delimit $parts "; " | safeHTML }}{{ with $loc }}, {{ . }}{{ end }})
+{{- /**/ -}}

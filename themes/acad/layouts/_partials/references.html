@@ -1,0 +1,30 @@
+{{- /* Reference list for the keys cited on this page (APA-like). */ -}}
+{{- with .Store.Get "cites" }}
+{{- $rows := slice }}
+{{- range . }}{{ $k := . }}{{ with partial "cite-record.html" $k }}{{ $rows = $rows | append (dict "key" $k "r" . "sort" (printf "%s %s" (index (.authors | default (slice (dict "family" "~"))) 0).family .year)) }}{{ end }}{{ end }}
+{{- with $rows }}
+<section class="references" aria-labelledby="references-title">
+  <h2 id="references-title" class="references-title">{{ i18n "references" }}</h2>
+  <ol>
+  {{- range sort . "sort" }}
+    {{- $r := .r }}
+    <li id="ref-{{ .key }}">
+      {{- $names := slice }}
+      {{- range $r.authors }}
+        {{- $ini := slice }}{{ range split .given " " }}{{ with . }}{{ $ini = $ini | append (printf "%s." (substr . 0 1)) }}{{ end }}{{ end }}
+        {{- $names = $names | append (cond (gt (len $ini) 0) (printf "%s, %s" .family (delimit $ini " ")) .family) }}
+      {{- end }}
+      {{- if gt (len $names) 7 }}{{ $names = (first 6 $names) | append "…" }}{{ end }}
+      <span class="ref-authors">{{ if gt (len $names) 1 }}{{ delimit (first (sub (len $names) 1) $names) ", " }}, &amp; {{ index $names (sub (len $names) 1) }}{{ else }}{{ delimit $names ", " }}{{ end }}</span> ({{ $r.year }}). {{ if or $r.journal $r.booktitle }}<span class="ref-title">{{ $r.title }}</span>{{ else }}<em class="ref-title">{{ $r.title }}</em>{{ end }}.
+      {{- with $r.journal }} <em>{{ . }}</em>{{ with $r.volume }}, {{ . }}{{ end }}{{ with $r.number }}({{ . }}){{ end }}{{ with $r.pages }}, {{ . }}{{ end }}.{{ end }}
+      {{- with $r.booktitle }} In <em>{{ . }}</em>.{{ end }}
+      {{- if and (not $r.journal) $r.publisher }} {{ $r.publisher }}.{{ end }}
+      {{- with $r.doi }} <a href="https://doi.org/{{ . }}">doi:{{ . }}</a>{{ end }}
+      {{- with $r.eprint }}{{ if $r.doi }} ·{{ end }} <a href="https://arxiv.org/abs/{{ . }}">arXiv:{{ . }}</a>{{ end }}
+      {{- if and (not $r.doi) (not $r.eprint) $r.url }} <a href="{{ $r.url }}">{{ $r.url }}</a>{{ end }}
+    </li>
+  {{- end }}
+  </ol>
+</section>
+{{- end }}
+{{- end }}
