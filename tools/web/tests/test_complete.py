@@ -16,11 +16,11 @@ def test_commands_have_whole_hints(site):
     got = tab("web ")
     assert {"new", "grab", "polish", "publish", "doctor"} <= set(got)
     assert all(h and not h.endswith("...") for h in got.values())
-    assert set(tab("web pu")) == {"publish"}
+    assert set(tab("web pu")) == {"publish", "push"}
 
 
 @pytest.mark.parametrize("cmd", ["new", "edit", "serve", "list", "grab", "polish", "translate", "cite", "add", "expand",
-                                 "attach", "check", "publish", "hide", "show", "outline", "mv", "rename", "arrange", "map", "import", "open", "cd", "ids", "site"])
+                                 "attach", "check", "publish", "hide", "show", "push", "help", "outline", "mv", "rename", "arrange", "map", "import", "open", "cd", "ids", "site"])
 def test_every_option_has_a_hint(site, cmd):
     got = tab(f"web {cmd} -")
     assert got and all(got.values()), got

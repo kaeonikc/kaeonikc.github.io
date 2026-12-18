@@ -161,3 +161,28 @@ def test_hide_and_show(gitsite):
     # a public page linking to a private one: a warning, not an error
     r = run(app, ["check"])
     assert "private page 'friedmann'" in " ".join(r.output.split()) and r.exit_code == 0, r.output
+
+
+def test_push_sends_everything_and_refuses_private_data(gitsite, monkeypatch):
+    import subprocess
+    from webtool import check as checks
+    monkeypatch.setattr(checks, "hugo_build", lambda site, drafts=True, production=False: (True, ""))
+    assert "nothing to send" in run(app, ["push", "-y"]).output
+    write(gitsite / "themes/acad/x.css", "a{}\n")
+    write(gitsite / "content/notes/cosmology/draft-one/index.en.md", "---\ntitle: D\ndate: 2026-01-01\ndraft: true\n---\n[[nowhere]]\n")
+    r = run(app, ["push", "-y", "-m", "theme tweak"])
+    assert r.exit_code == 0, r.output
+    assert "theme (1)" in r.output and "stay off the live site" in r.output and "pushed" in r.output
+    log = subprocess.run(["git", "log", "-1", "--format=%s"], cwd=gitsite, capture_output=True, text=True).stdout
+    assert log.strip() == "theme tweak"
+    remote = subprocess.run(["git", "log", "origin/main", "-1", "--format=%s"], cwd=gitsite, capture_output=True, text=True).stdout
+    assert remote.strip() == "theme tweak"
+    # a phone number in a draft still blocks: the GitHub repo is public
+    write(gitsite / "content/notes/cosmology/draft-one/index.en.md", "---\ntitle: D\ndate: 2026-01-01\ndraft: true\n---\ncall 081 234 5678\n")
+    r = run(app, ["push", "-y"])
+    assert r.exit_code != 0 and "nothing was sent" in r.output
+    # a failing live build blocks too
+    write(gitsite / "content/notes/cosmology/draft-one/index.en.md", "---\ntitle: D\ndate: 2026-01-01\ndraft: true\n---\nok\n")
+    monkeypatch.setattr(checks, "hugo_build", lambda site, drafts=True, production=False: (False, "ERROR boom"))
+    r = run(app, ["push", "-y"])
+    assert r.exit_code != 0 and "live build would fail" in r.output

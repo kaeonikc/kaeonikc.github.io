@@ -56,11 +56,11 @@ _web() {
   fi
   # `web <Tab>`: show the commands in groups
   if (( CURRENT == 2 )) && [[ ${words[2]} != -* ]]; then
-    local -A group=(tui workspace open workspace cd workspace
+    local -A group=(help workspace tui workspace open workspace cd workspace
       site site cv site map site serve site
       topic structure add structure outline structure expand structure mv structure rename structure arrange structure
       grab content import content polish content translate content new content edit content cite content attach content
-      list publish check publish publish publish hide publish show publish ids publish doctor publish)
+      list publish check publish publish publish hide publish show publish push publish ids publish doctor publish)
     local -a g_workspace g_site g_structure g_content g_publish g_other
     for line in $lines; do
       value=${line%%$'\t'*}; hint=${line#*$'\t'}; [[ $hint == $line ]] && hint=

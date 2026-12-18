@@ -111,11 +111,19 @@ def check(site: Path, only: list[Path] | None = None, publishing: bool = False) 
     return issues
 
 
-def hugo_build(site: Path, drafts: bool = True) -> tuple[bool, str]:
-    """Build into a temp dir with warnings as errors (math, labels, citations, links)."""
+def hugo_build(site: Path, drafts: bool = True, production: bool = False) -> tuple[bool, str]:
+    """Build into a temp dir with warnings as errors (math, labels, citations, links).
+    production=True is exactly the GitHub deploy build: no drafts, minified, HUGO_ENVIRONMENT=production."""
+    import os
     if not shutil.which("hugo"):
         return False, "hugo not found (brew install hugo)"
     with tempfile.TemporaryDirectory() as d:
-        cmd = ["hugo", "--gc", "--panicOnWarning", "--quiet", "-d", d] + (["-D"] if drafts else [])
-        r = subprocess.run(cmd, cwd=site, capture_output=True, text=True)
+        cmd = ["hugo", "--gc", "--panicOnWarning", "--quiet", "-d", d]
+        env = dict(os.environ)
+        if production:
+            cmd.append("--minify")
+            env["HUGO_ENVIRONMENT"] = "production"
+        elif drafts:
+            cmd.append("-D")
+        r = subprocess.run(cmd, cwd=site, capture_output=True, text=True, env=env)
     return r.returncode == 0, (r.stdout + r.stderr).strip()

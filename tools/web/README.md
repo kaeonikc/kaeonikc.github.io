@@ -26,6 +26,39 @@ Tab completion (zsh): in `~/.zshrc` after `compinit`:
 `web <Tab>` shows the commands in groups (workspace · structure · content · publish) with a hint each; after a command, Tab offers topics, pages, drafts, inbox chats, unwritten ideas (`expand`), sections (`add -T … -s`), vault notes with ★ ready first (`import`) and a share link on the clipboard (`grab`).
 An old `~/.config/kb/config.toml` and an existing `kb-inbox` folder keep working.
 
+## Daily workflow
+
+`web help` prints this as a table in the terminal.
+
+| You want to… | Run |
+|---|---|
+| see what there is and what is left to do | `web list` (every row has an ID) |
+| open something | `web 12` · `web t1` (topic outline) · `web i4` (inbox chat) — `-c` VS Code, `-l th` Thai |
+| browse the whole site as a tree | `web` (the workspace; `?` for keys) |
+| write a new note / post | `web new cosmology/friedmann` · `web new blog/my-post` |
+| capture an idea, then write it | `web add "idea" -T t1` → `web expand p3` |
+| turn an AI chat into a note | `web grab <share link>` → `web polish i1 -T t1` (uses Claude) |
+| see it as it will look | `web serve` (drafts included) |
+| check | `web check -b` |
+| make a draft public | `web show 3` |
+| put every change on the live site | `web push` |
+
+How to write a page (front matter, links, equations, boxes, citations): the blog post
+*How to write a page in Markdown* (`content/blog/2026/writing-in-markdown/`).
+
+## Publishing: what goes live, and how
+
+| Command | Sends | Notes |
+|---|---|---|
+| `web show 3` (= `web publish 3`) | that page: `draft: false`, commit, push | for drafts you want public |
+| `web hide 1 2` | those pages as drafts: commit, push | takes them off the live site, keeps the files |
+| `web push` | **everything** you changed: pages, theme, `hugo.toml`, CV data, the web tool | lists the changes, blocks private data (raw chats, phone numbers) in any page, refuses if a public page has errors, runs the same build as GitHub, then commits and pushes |
+| `web site cv off` / `web cv web` | change files only | follow with `web push` |
+
+GitHub rebuilds the site after every push (about a minute; a green tick under *Actions*). Drafts are sent to
+GitHub too but never appear on the live site. A public page that links to a draft shows that link as plain text
+there (`web check` warns about it).
+
 ## The whole site: `web site`
 
 `web site` shows the website as visitors see it: Home, every menu item in menu order, then pages not in the
@@ -113,9 +146,9 @@ The `/map/` page is **private**: built only in preview (`web serve`), never on t
 | `web import [note] -T <topic>` | Obsidian note → draft: links, images, callouts, tags converted; comments, block ids, Dataview removed. fzf picker, `03_Ready_to_Publish` first (★). The vault is never changed |
 | `web polish <inbox item> -T <topic>` (Claude) | Claude draft from a grabbed chat (never overwrites your note: writes `.polish-new.md`) |
 | `web translate <slug> --to th` (Claude) | Claude translation as a draft |
-| `web new <topic>/<slug>` · `web edit [text]` · `web serve` · `web list` | write by hand · open a page · preview with drafts · everything with its ID |
+| `web new <topic>/<slug>` · `web edit [text]` · `web serve` · `web list` | write by hand · open a page · preview with drafts · everything with its ID (`--drafts`, `--ideas`, `--inbox`, `--vault`, `t1`) |
 | `web cite <DOI\|arXiv:id>` · `web attach <file>` | reference → `refs.bib` · big file → GitHub release link |
-| `web check [-b]` · `web publish [slug…]` · `web doctor` | checks · check+build+commit+push · tools and paths |
+| `web check [-b]` · `web publish [ID…]` · `web push` · `web doctor` · `web help` | checks · make drafts public · send all changes · tools and paths · the manual |
 | `web hide 1 2` · `web show 1 2` | make pages private (draft, off the live site; commit + push) · public again (= `web publish`). Public pages linking to a private one show plain text there |
 
 Editor: vim (or `editor =` in the config / `$EDITOR`); `--code` opens VS Code for one run.

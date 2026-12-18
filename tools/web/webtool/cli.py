@@ -31,8 +31,10 @@ from rich.table import Table
 from . import ai, check as checks, clip, complete, config, content, convert, fm, git, graph, ids, katexcheck, move, obsidian, outline as ol, share
 
 app = typer.Typer(add_completion=True, no_args_is_help=False, rich_markup_mode="rich",
-                  help="web: your website from the terminal.  [bold]web[/] alone opens the workspace (vim keys).  "
-                       "Structure: topic, add, expand, mv, arrange, map.  Notes: grab → polish → publish.  "
+                  help="web: your website from the terminal.  [bold]web help[/] = the manual by task.  "
+                       "[bold]web[/] alone opens the workspace (vim keys) · [bold]web 12[/] opens anything by ID · "
+                       "[bold]web list[/] what to do · [bold]web site[/] the whole site · [bold]web map[/] graph · "
+                       "[bold]web push[/] puts your changes live.  "
                        "Commands marked (uses Claude) spend tokens and ask first; everything else runs locally.")
 
 
@@ -1791,6 +1793,158 @@ def cv_(ctx: typer.Context):
     if rc == 0 and ctx.args[:1] == ["web"]:
         con.print("[dim]web site cv · web site publications show the result[/]")
     raise typer.Exit(rc)
+
+
+PUSH_GROUPS = (("content", ("content/",)), ("theme", ("themes/", "layouts/", "assets/", "i18n/")),
+               ("web tool", ("tools/web/",)), ("settings", ("hugo.toml", ".github/", "config/")),
+               ("CV data", ("data/cv.json", "static/cv/")), ("references", ("data/refs.json", "refs.bib")))
+
+
+def _push_group(path: str) -> str:
+    for name, prefixes in PUSH_GROUPS:
+        if any(path == p or path.startswith(p) for p in prefixes):
+            return name
+    return "other"
+
+
+MANUAL = [
+    ("Every day", [
+        ("web list", "what there is and what to do: topics, notes, ideas, inbox — each with an ID"),
+        ("web 12 · web t1 · web i4", "open anything by its ID in vim (-c VS Code, -l th the Thai version)"),
+        ("web", "the workspace: the whole site as a tree, vim keys (? inside for keys)"),
+        ("web serve", "preview at localhost:1313, drafts included"),
+        ("web push", "put all your changes on the live site (checks, builds, commits, pushes)"),
+    ]),
+    ("Write", [
+        ("web new cosmology/friedmann", "new draft note (web new blog/my-post for a post)"),
+        ("web add \"idea\" -T t1", "capture an idea into a topic's outline"),
+        ("web expand p3", "idea → draft note (--ai: Claude writes a first draft)"),
+        ("web grab <share link>", "save an AI Mode / Gemini chat to the private inbox (or Cmd+C, then web grab)"),
+        ("web polish i1 -T t1", "inbox chat → draft note (uses Claude)"),
+        ("web import", "copy a note from your Obsidian vault (the vault is never changed)"),
+        ("web translate 3 --to th", "Thai version as a draft (uses Claude)"),
+        ("web cite <DOI|arXiv>", "add a reference; cite it with {{< cite \"key\" >}}"),
+    ]),
+    ("Check and go live", [
+        ("web check -b", "problems in pages + a full build"),
+        ("web show 3", "make a draft page public (= web publish 3)"),
+        ("web hide 1 2", "take pages off the live site, keep them as drafts"),
+        ("web push", "send everything else: theme, hugo.toml, CV data, the web tool, …"),
+        ("github.com/…/actions", "a green tick = the live site is updated (about 1 minute)"),
+    ]),
+    ("Organise", [
+        ("web topic new optics", "new topic with an empty outline"),
+        ("web outline t1 · web outline sync", "edit an outline · add notes missing from outlines"),
+        ("web mv 3 t2 · web rename 3 new-slug", "move / rename; old URLs redirect, links are fixed"),
+        ("web arrange t1", "group Unsorted ideas into sections"),
+        ("web map", "graph of the whole site in the browser (--tree, --links, --suggest in the terminal)"),
+    ]),
+    ("The whole site", [
+        ("web site", "every menu section with status and contents (IDs s1, s2 …)"),
+        ("web site cv off · on", "hide / show a section (then web push)"),
+        ("web cv web", "update CV + publication data from mycv (then web push)"),
+        ("web cd 12", "jump to a folder (needs web.zsh)"),
+    ]),
+    ("When something is wrong", [
+        ("web doctor", "which tools and folders are found"),
+        ("web ids --fix", "give copied pages new IDs"),
+        ("web <command> --help", "every option of a command; Tab completes everything"),
+    ]),
+]
+
+
+@app.command("help", short_help="The manual by task: what to run for what")
+def help_cmd():
+    """A short manual: the commands you need, grouped by what you want to do."""
+    t = _site_table("web · the manual", ("", dict(style="bold cyan", no_wrap=True)), ("", dict(overflow="fold", ratio=1)))
+    t.show_header = False
+    for i, (title, rows) in enumerate(MANUAL):
+        if i:
+            t.add_section()
+        t.add_row(f"[bold]{title}[/]", "")
+        for cmd, what in rows:
+            t.add_row("  " + escape(cmd), escape(what))
+    con.print(t)
+    con.print("  [dim]how to write a page: the blog post \"How to write a page in Markdown\" · full guide: tools/web/README.md[/]")
+    con.print("  [dim]commands marked (uses Claude) ask before spending tokens; everything else runs on your Mac[/]")
+
+
+@app.command("push", short_help="Put all your changes on the live site (check, build, commit, push)")
+def push_cmd(message: Optional[str] = typer.Option(None, "--message", "-m", help="commit message (default: made from the changes)"),
+             yes: bool = typer.Option(False, "--yes", "-y", help="no question (still refuses on errors)"),
+             no_build: bool = typer.Option(False, "--no-build", help="skip the production build check (not recommended)")):
+    """Everything you changed — pages, theme, hugo.toml, CV data, the web tool — goes to GitHub, which
+    rebuilds the live site. Drafts stay private. Refuses if a page holds private data, if a public page has
+    errors, or if the same build GitHub runs would fail. To make a draft public use `web show <ID>`."""
+    c = cfg()
+    try:
+        git.run(c.site, "rev-parse", "--is-inside-work-tree")
+    except git.GitError:
+        fail(f"{c.site} is not a git repository")
+    status = [l for l in git.run(c.site, "status", "--porcelain", "-uall").splitlines() if l.strip()]
+    files = [l[3:].split(" -> ")[-1].strip('"') for l in status]
+    ahead = git.run(c.site, "rev-list", "--count", "@{u}..HEAD", check=False).strip()
+    ahead = int(ahead) if ahead.isdigit() else 0
+    if not files and not ahead:
+        con.print("nothing to send: the live site already has everything you committed")
+        return
+    groups: dict[str, list[str]] = {}
+    for f in files:
+        groups.setdefault(_push_group(f), []).append(f)
+    t = _site_table("Changes to send", ("", dict(style="bold", no_wrap=True)), ("files", dict(overflow="fold", ratio=1)))
+    t.show_header = False
+    for name, _ in PUSH_GROUPS + (("other", ()),):
+        fs = groups.get(name, [])
+        if fs:
+            shown = ", ".join(fs[:6]) + (f" … (+{len(fs) - 6})" if len(fs) > 6 else "")
+            t.add_row(f"{name} ({len(fs)})", escape(shown))
+    if ahead:
+        t.add_row("commits", f"{ahead} committed but not pushed yet")
+    con.print(t)
+    # 1) private data and errors on public pages
+    problems = []
+    for i in checks.check(c.site):
+        if i.level != "error":
+            continue
+        private = "phone" in i.msg or "raw chats" in i.msg
+        try:
+            draft = bool(fm.read(i.path)[0].get("draft"))
+        except Exception:  # noqa: BLE001
+            draft = False
+        if private or not draft:
+            problems.append(i)
+    if problems:
+        for i in problems:
+            err.print(f"[red]error[/]  {rel(c, i.path)}: {escape(i.msg)}")
+        fail("fix these first (web check shows them); nothing was sent")
+    drafts = [pg for pg in content.pages(c.content) if pg.draft and any(f.startswith(pg.bundle.relative_to(c.site).as_posix() + "/") for f in files)]
+    if drafts:
+        con.print(f"[dim]{len(drafts)} changed draft page(s) go to GitHub but stay off the live site (web show <ID> makes them public)[/]")
+    # 2) the build GitHub will run
+    if not no_build:
+        con.print("[dim]building the site the way GitHub will …[/]")
+        ok, log = checks.hugo_build(c.site, production=True)
+        if not ok:
+            err.print(escape(log[-1500:]))
+            fail("the live build would fail with these changes: nothing was sent")
+        con.print("[green]build ok[/]")
+    if not message:
+        parts = [f"{name}" for name, _ in PUSH_GROUPS + (("other", ()),) if groups.get(name)]
+        message = "update: " + ", ".join(parts) if parts else "update"
+    if not yes and not typer.confirm(f"Send {len(files)} changed file(s){f' and {ahead} commit(s)' if ahead else ''} "
+                                     f"to the live site as \"{message}\"?", default=False):
+        raise typer.Exit(1)
+    try:
+        if files:
+            git.run(c.site, "add", "-A")
+            git.run(c.site, "commit", "-m", message)
+            con.print(f"[green]committed[/]  {git.run(c.site, 'rev-parse', '--short', 'HEAD').strip()}  {escape(message)}")
+        con.print(f"[green]{git.push(c.site)}[/]")
+    except git.GitError as e:
+        fail(str(e))
+    repo = git.remote_repo(c.site)
+    if repo:
+        con.print(f"live in about a minute · progress: https://github.com/{repo}/actions")
 
 
 @app.command("hide", short_help="Make pages private (draft): off the live site")
