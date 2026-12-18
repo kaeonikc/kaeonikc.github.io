@@ -293,6 +293,27 @@
         "highlight": false
        },
        {
+        "key": "Gumjudpai:2012hs",
+        "authors": [
+         {
+          "name": "B. Gumjudpai",
+          "me": false
+         },
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         }
+        ],
+        "title": "WMAP7 constraints on scalar-field power-law cosmology",
+        "venue": "",
+        "year": "2012",
+        "doi": "",
+        "arxiv": "1201.3499",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
         "key": "kaeonikhom2011observational",
         "authors": [
          {
@@ -605,7 +626,7 @@
     ]
    }
   ],
-  "updated": "Nov 2026",
+  "updated": "Dec 2026",
   "pdf": {
    "full": "cv-en-full.pdf",
    "short": "cv-en-short.pdf"
@@ -902,6 +923,27 @@
         "year": "2012",
         "doi": "10.1103/PhysRevD.86.124049",
         "arxiv": "1209.5219",
+        "url": "",
+        "note": "",
+        "highlight": false
+       },
+       {
+        "key": "Gumjudpai:2012hs",
+        "authors": [
+         {
+          "name": "B. Gumjudpai",
+          "me": false
+         },
+         {
+          "name": "C. Kaeonikhom",
+          "me": true
+         }
+        ],
+        "title": "WMAP7 constraints on scalar-field power-law cosmology",
+        "venue": "",
+        "year": "2012",
+        "doi": "",
+        "arxiv": "1201.3499",
         "url": "",
         "note": "",
         "highlight": false
@@ -1219,7 +1261,7 @@
     ]
    }
   ],
-  "updated": "พ.ย. 2569",
+  "updated": "ธ.ค. 2569",
   "pdf": {
    "full": "cv-th-full.pdf",
    "short": "cv-th-short.pdf"
