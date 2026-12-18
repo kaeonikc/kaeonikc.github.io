@@ -214,6 +214,23 @@ html[lang="en"] .comments-title{font-variant-caps:all-small-caps;letter-spacing:
   .profile-card{align-self:start;position:sticky;top:1.5rem}
 }
 
+/* topic outlines (web) */
+.outline-section h2{margin-top:2rem}
+.outline-list{list-style:none;padding:0;margin:0 0 1rem}.prose .outline-list{padding:0}
+.outline-item{padding:.4rem 0 .4rem calc(var(--depth,0) * 1.5rem);border-bottom:1px solid var(--rule)}
+.outline-item>a{font-family:var(--font-heading);font-weight:var(--fw-heading);color:var(--heading);text-decoration:none}
+.outline-item>a:hover{color:var(--accent)}
+.outline-item[style*="--depth:1"]>a,.outline-item[style*="--depth:2"]>a{font-weight:400;font-size:.97rem}
+.outline-summary{display:block;font-size:.92rem;color:var(--muted)}
+.outline-item.planned{color:var(--muted)}
+.planned-tag{font-size:.7rem;color:var(--muted);border:1px dashed var(--rule);border-radius:3px;padding:0 .3rem;margin-left:.3rem;vertical-align:.15em}
+.outline-item.is-draft>a{color:var(--muted)}
+
+/* knowledge map */
+.map-canvas{height:72vh;min-height:420px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);touch-action:none;cursor:grab}
+.map-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.map-tools input{font:inherit;font-size:.95rem;color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:var(--radius);padding:.3rem .6rem;width:16rem}
+
 /* academic blocks */
 .block{border-left:3px solid var(--accent);background:var(--surface);padding:.7em 1em;border-radius:0}
 .block>:last-child{margin-bottom:0}

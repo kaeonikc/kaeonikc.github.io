@@ -10,7 +10,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
 <title>{{ $title }}</title>
-{{- $desc := or .Description .Summary site.Params.description | plainify | truncate 160 }}
+{{- $sum := .Summary }}
+{{- /* topic pages: the body is an outline with unwritten ideas; describe them by the overview only */ -}}
+{{- if and .IsSection (eq .Section "notes") }}{{ $sum = (partial "outline.html" .).overview }}{{ end }}
+{{- $desc := or .Description $sum site.Params.description | plainify | truncate 160 }}
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{- range .AllTranslations }}

@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- /* Knowledge map built at build time: topics + notes (published only on the live site) + links. */ -}}
+{{- $nodes := slice }}{{ $edges := dict }}{{ $ids := dict }}
+{{- range partial "merged-sections.html" (dict "path" "/notes") }}
+  {{- $id := printf "topic:%s" (path.Base .Path) }}
+  {{- $nodes = $nodes | append (dict "id" $id "kind" "topic" "title" .Title "url" .RelPermalink "status" "published") }}
+  {{- $ids = merge $ids (dict $id true) }}
+{{- end }}
+{{- $notes := partial "merged-pages.html" (dict "path" "/notes") }}
+{{- range $notes }}
+  {{- $id := strings.TrimPrefix "/" .Path }}
+  {{- $nodes = $nodes | append (dict "id" $id "kind" "note" "title" .Title "url" .RelPermalink "status" (cond .Draft "draft" "published") "langs" (slice .Language.Lang)) }}
+  {{- $ids = merge $ids (dict $id true) }}
+{{- end }}
+{{- range $notes }}
+  {{- $src := strings.TrimPrefix "/" .Path }}
+  {{- with .CurrentSection }}{{ if ne .Path "/notes" }}
+    {{- $edges = merge $edges (dict (printf "topic:%s>%s" (path.Base .Path) $src) (dict "source" (printf "topic:%s" (path.Base .Path)) "target" $src "kind" "member")) }}
+  {{- end }}{{ end }}
+  {{- $targets := slice }}
+  {{- range findRESubmatch `\[\[([A-Za-z0-9][A-Za-z0-9/_-]*)` .RawContent -1 }}{{ $targets = $targets | append (index . 1) }}{{ end }}
+  {{- range findRESubmatch `\]\(([a-z0-9][a-z0-9-]*)(?:#[^)]*)?\)` .RawContent -1 }}{{ $targets = $targets | append (index . 1) }}{{ end }}
+  {{- range $targets | uniq }}
+    {{- with partial "find-by-slug.html" . }}
+      {{- $tid := strings.TrimPrefix "/" .Path }}
+      {{- if and (index $ids $tid) (ne $tid $src) }}
+        {{- $edges = merge $edges (dict (printf "%s>%s" $src $tid) (dict "source" $src "target" $tid "kind" "link")) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $links := slice }}{{ range $k, $v := $edges }}{{ $links = $links | append $v }}{{ end }}
+<div class="wrap prose map-intro">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <p class="map-tools"><label class="visually-hidden" for="map-search">{{ i18n "search" }}</label>
+    <input id="map-search" type="search" placeholder="{{ i18n "mapSearch" }}">
+    <span class="muted">{{ i18n "mapCount" (dict "Notes" (len $notes) "Links" (len (where $links "kind" "link"))) }}</span></p>
+</div>
+<div id="map" class="map-canvas" role="img" aria-label="{{ .Title }}"></div>
+<noscript><div class="wrap prose"><p>{{ i18n "mapNoscript" }}</p></div></noscript>
+<script id="map-data" type="application/json">{{ dict "nodes" $nodes "links" $links | jsonify | safeJS }}</script>
+{{- $js := resources.Get "js/graph.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

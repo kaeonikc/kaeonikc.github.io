@@ -1,5 +1,6 @@
 ---
 title: "Basic Python"
+id: 2
 slug: "basic-python"
 date: 2024-02-26T21:16:27+07:00
 topic: "programming"
@@ -19,7 +20,3 @@ ai_assisted: false
 ```bash
 pip install numpy matplotlib
 ```
-
-#### Einstein equations
-
-$$G_{\mu\nu}=8\pi G\,T_{\mu\nu}$$

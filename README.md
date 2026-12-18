@@ -6,7 +6,7 @@ Hugo site with the in-repo `acad` theme. Built and deployed by GitHub Actions (`
 |---|---|
 | Preview with drafts | `hugo server -D` |
 | Production build (as CI) | `hugo --gc --minify --panicOnWarning && npx -y pagefind@1.6.0 --site public` |
-| New note | `hugo new content notes/<topic>/<slug>/index.en.md` (later: `kb new`) |
+| New note | `web new <topic>/<slug>` (or `web` → workspace) |
 
 Hugo version is pinned in `.hugo-version` (CI reads it). Locally: `brew install hugo` and check `hugo version` ≥ that number.
 
@@ -73,6 +73,6 @@ Lists show every language: a page without a translation in the visitor's languag
 
 `cv web` copies only files that really changed and does not install cvtool's `layouts/cv/list.html` (`web.install_layout: false`); even if that file appears, the theme's `cv/section.html` takes priority. Only the website PDFs (no references, no private data) are copied; the full CV stays hidden until a visitor clicks "Show full CV".
 
-## Writing workflow: `kb` (Plan 2)
+## Writing workflow: `web`
 
-`tools/kb/` is the command-line tool for notes: `kb grab` (copy a Gemini / AI Mode answer) → `kb polish` (Claude drafts a checked-style note) → edit → `kb publish`. Install with `lns deploy` in `tools/kb`; see `tools/kb/README.md`.
+`tools/web/` is the command-line tool for the site: `web` opens a workspace (topics → outlines → notes, vim keys); `web grab <share link>` / `web import` (Obsidian) → draft → `web publish`; `web map` shows structure and links. Only commands marked "(uses Claude)" call Claude. Install with `lns deploy` in `tools/web`; see `tools/web/README.md`.

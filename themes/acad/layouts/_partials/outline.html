@@ -1,0 +1,77 @@
+{{- /* Topic outline (see tools/web/webtool/outline.py for the format).
+   Input: the topic (or notes) section page. Returns dict:
+     overview: rendered text before the first "## " heading (this page's language)
+     html:     rendered outline (safeHTML) — "" when the topic has no "## " sections
+     linked:   slugs of notes placed in the outline
+   Live site: unwritten items, links to unpublished notes and empty sections are left out.
+   Preview (hugo server / non-production): they show greyed as "planned". */ -}}
+{{- $page := . }}
+{{- $dev := or hugo.IsServer (not hugo.IsProduction) }}
+{{- $raw := trim .RawContent "\n " }}
+{{- $overview := "" }}{{ $body := "" }}
+{{- if strings.HasPrefix $raw "## " }}{{ $body = $raw }}
+{{- else }}
+  {{- $parts := split $raw "\n## " }}
+  {{- $overview = index $parts 0 }}
+  {{- if gt (len $parts) 1 }}{{ $body = printf "## %s" (delimit (after 1 $parts) "\n## ") }}{{ end }}
+{{- end }}
+{{- /* no outline in this language: use the outline-language version of the same page */ -}}
+{{- if not $body }}
+  {{- $want := site.Params.outlineLang | default "en" }}
+  {{- range hugo.Sites }}{{ if and (eq .Language.Lang $want) (ne $want site.Language.Lang) }}{{ with .GetPage $page.Path }}
+    {{- $r := trim .RawContent "\n " }}
+    {{- if strings.HasPrefix $r "## " }}{{ $body = $r }}{{ else }}{{ $ps := split $r "\n## " }}{{ if gt (len $ps) 1 }}{{ $body = printf "## %s" (delimit (after 1 $ps) "\n## ") }}{{ end }}{{ end }}
+  {{- end }}{{ end }}{{ end }}
+{{- end }}
+{{- $sections := slice }}{{ $cur := dict "title" "" "rows" slice }}{{ $linked := slice }}
+{{- $inCode := false }}
+{{- range split $body "\n" }}
+  {{- $line := . }}
+  {{- if strings.HasPrefix (trim $line " ") "```" }}{{ $inCode = not $inCode }}{{ end }}
+  {{- if $inCode }}{{ continue }}{{ end }}
+  {{- with findRESubmatch `^##\s+(.+?)\s*$` $line 1 }}
+    {{- if or $cur.title $cur.rows }}{{ $sections = $sections | append $cur }}{{ end }}
+    {{- $cur = dict "title" (index (index . 0) 1) "rows" slice }}
+  {{- else }}
+    {{- with findRESubmatch `^(\s*)[-*+]\s+(.*?)\s*$` $line 1 }}
+      {{- $m := index . 0 }}
+      {{- $depth := div (len (replace (index $m 1) "\t" "  ")) 2 }}
+      {{- $text := index $m 2 }}
+      {{- $row := dict }}
+      {{- with findRESubmatch `^\[\[([A-Za-z0-9][A-Za-z0-9/_-]*)(?:\|([^\]]+))?\]\]$` $text 1 }}
+        {{- $slug := index (index . 0) 1 }}{{ $label := index (index . 0) 2 }}
+        {{- with partial "find-by-slug.html" $slug }}
+          {{- $linked = $linked | append (path.Base .Path) }}
+          {{- $row = dict "depth" $depth "kind" (cond .Draft "draft" "note") "page" . "label" ($label | default .LinkTitle) }}
+        {{- else }}
+          {{- $row = dict "depth" $depth "kind" "planned" "label" (path.Base $slug) }}
+        {{- end }}
+      {{- else }}
+        {{- $row = dict "depth" $depth "kind" "planned" "label" ($text | $page.RenderString) }}
+      {{- end }}
+      {{- if or $dev (eq $row.kind "note") }}{{ $cur = merge $cur (dict "rows" ($cur.rows | append $row)) }}{{ end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if or $cur.title $cur.rows }}{{ $sections = $sections | append $cur }}{{ end }}
+{{- $html := "" }}
+{{- range $sections }}
+  {{- if .rows }}
+    {{- $h := printf `<section class="outline-section"><h2>%s</h2><ul class="outline-list">` (.title | $page.RenderString) }}
+    {{- range .rows }}
+      {{- $li := "" }}
+      {{- if eq .kind "planned" }}
+        {{- $li = printf `<li class="outline-item planned" style="--depth:%d"><span>%s</span> <span class="planned-tag">%s</span></li>` .depth .label (i18n "planned") }}
+      {{- else }}
+        {{- $p := .page }}
+        {{- $badge := cond (ne $p.Language.Lang site.Language.Lang) (printf ` <span class="lang-badge">%s</span>` (upper $p.Language.Lang)) "" }}
+        {{- $draft := cond (eq .kind "draft") (printf ` <span class="planned-tag">%s</span>` (i18n "draft")) "" }}
+        {{- $sum := cond (ne $p.RawSummary "") (printf `<span class="outline-summary">%s</span>` ($p.RawSummary | plainify)) "" }}
+        {{- $li = printf `<li class="outline-item%s" style="--depth:%d"><a href="%s">%s</a>%s%s%s</li>` (cond (eq .kind "draft") " is-draft" "") .depth $p.RelPermalink .label $badge $draft $sum }}
+      {{- end }}
+      {{- $h = printf "%s%s" $h $li }}
+    {{- end }}
+    {{- $html = printf "%s%s</ul></section>" $html $h }}
+  {{- end }}
+{{- end }}
+{{- return (dict "overview" ($overview | $page.RenderString) "html" ($html | safeHTML) "linked" $linked "has" (gt (len $sections) 0)) }}

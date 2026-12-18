@@ -53,6 +53,10 @@ summaryLength = 40
     pageRef = "/notes"
     weight = 10
   [[menus.main]]
+    identifier = "map"
+    pageRef = "/map"
+    weight = 15
+  [[menus.main]]
     identifier = "blog"
     pageRef = "/blog"
     weight = 20
@@ -113,7 +117,7 @@ summaryLength = 40
 # render = "never"   → /cv/ is not built; the menu item and the About-page link disappear
 [[cascade]]
   [cascade.build]
-    render = "always"
-    list = "always"
+    render = "never"
+    list = "never"
   [cascade.target]
     path = "{/cv,/cv/**}"

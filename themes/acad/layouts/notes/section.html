@@ -4,7 +4,8 @@
 <div class="wrap prose">
   {{- if not $isRoot }}<p class="crumb"><a href="{{ (site.GetPage "/notes").RelPermalink }}">{{ i18n "notes" }}</a></p>{{ end }}
   <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  {{- $ol := partial "outline.html" . }}
+  {{ $ol.overview }}
   {{- if not $pages }}<p class="muted">{{ i18n "nothingYet" }}</p>{{ end }}
 
   {{- if $isRoot }}
@@ -37,8 +38,16 @@
       </section>
     {{- end }}
     {{- partial "tag-cloud.html" (dict "pages" $pages) }}
+  {{- else if $ol.has }}
+    <div class="outline">{{ $ol.html }}</div>
+    {{- $other := slice }}{{ range $pages }}{{ if not (in $ol.linked (path.Base .Path)) }}{{ $other = $other | append . }}{{ end }}{{ end }}
+    {{- with $other }}
+    <section class="outline-section"><h2>{{ i18n "otherNotes" }}</h2>
+      <ul class="page-list">{{ range . }}{{ partial "page-item.html" . }}{{ end }}</ul></section>
+    {{- end }}
   {{- else }}
     <ul class="page-list">{{ range $pages }}{{ partial "page-item.html" . }}{{ end }}</ul>
   {{- end }}
+  {{- if and $isRoot $ol.has }}<div class="outline outline-root">{{ $ol.html }}</div>{{ end }}
 </div>
 {{ end }}

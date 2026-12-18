@@ -37,7 +37,7 @@ jobs:
       - name: Privacy check
         run: |
           # stop if a raw-chat path or a Thai/intl phone number slipped into content
-          if grep -RInE 'kb-inbox|\.raw\.md|(\+66|0)[ -]?[689][0-9][ -]?[0-9]{3}[ -]?[0-9]{4}' content/; then
+          if grep -RInE 'web-inbox|kb-inbox|\.raw\.md|(\+66|0)[ -]?[689][0-9][ -]?[0-9]{3}[ -]?[0-9]{4}' content/; then
             echo "::error::Private data pattern found in content/"; exit 1
           fi
 
@@ -49,6 +49,13 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
         run: hugo --gc --minify --panicOnWarning --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Private map check
+        run: |
+          # the knowledge map is private (preview only): it must never reach the live site
+          if [ -e public/map ] || [ -e public/th/map ]; then
+            echo "::error::public/map was built; content/map must stay draft: true"; exit 1
+          fi
 
       - name: Build search index
         run: npx -y "pagefind@${PAGEFIND_VERSION}" --site public
