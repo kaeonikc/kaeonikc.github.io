@@ -353,3 +353,66 @@ def site(c: config.Config | None = None, refs: list | None = None) -> list[Node]
         g.children = extra
         out.append(g)
     return out + inbox
+
+
+def map_data(c: config.Config | None = None, refs: list | None = None, ideas: bool = True) -> dict:
+    """Nodes + links for the whole-site map (sitemap.js): Home → sections → topics → notes/pages (→ ideas)."""
+    from . import graph
+    c = c or config.load()
+    refs = refs if refs is not None else ids.assign_all(c)
+    tree = site(c, refs)
+    nodes: list[dict] = []
+    seen: set[str] = set()
+
+    def page_url(key: str, langs) -> str:
+        pre = "" if (not langs or c.lang in langs or "en" in langs) else f"/{langs[0]}"
+        return f"{pre}/{key}/"
+
+    def status_of(nd) -> str:
+        st = nd.status.removeprefix("site-")
+        return {"ready": "draft", "check": "draft", "problem": "draft", "polished": "live", "raw": "draft"}.get(st, st)
+
+    def add(nid, label, kind, status, url, ref, parent):
+        if nid in seen:
+            return
+        seen.add(nid)
+        nodes.append({"id": nid, "label": label, "kind": kind, "status": status, "url": url, "ref": ref, "parent": parent})
+
+    def items(nd, parent):
+        for ch in nd.children:
+            if ch.kind == "section":                       # outline section: flatten into the topic
+                items(ch, parent)
+                continue
+            if ch.status == "idea":
+                if ideas:
+                    add(f"idea:{parent}:{ch.title}", ch.title, "idea", "idea", "", ch.id, parent)
+                continue
+            if ch.status == "missing":
+                add(f"missing:{parent}:{ch.title}", ch.title, "note", "missing", "", "", parent)
+                continue
+            key = ch.data.get("key")
+            if not key:
+                continue
+            add(key, ch.title, "note" if key.startswith("notes/") else "page", status_of(ch),
+                page_url(key, ch.langs), ch.id, parent)
+            if ch.children:
+                items(ch, key)
+
+    home = "sec:home"
+    for nd in tree:
+        secs = [nd] if nd.kind == "site" else (nd.children if nd.data.get("notmenu") else [])
+        for sec in secs:
+            d = sec.data["dir"]
+            sid = f"sec:{d or 'home'}"
+            add(sid, sec.title, "home" if not d else "section", status_of(sec), sec.data["url"], sec.id,
+                None if not d else home)
+            for ch in sec.children:
+                if ch.kind == "topic":
+                    tid = f"topic:{ch.data['topic']}"
+                    add(tid, ch.title, "topic", "live", f"/notes/{ch.data['topic']}/", ch.id, sid)
+                    items(ch, tid)
+                else:
+                    items(Node("x", "", children=[ch]), sid)
+    g = graph.build(c.content, c.lang)
+    links = [{"source": a, "target": b} for a, b in g.links if a in seen and b in seen and a != b]
+    return {"nodes": nodes, "links": links}

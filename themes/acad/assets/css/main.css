@@ -228,6 +228,7 @@ html[lang="en"] .comments-title{font-variant-caps:all-small-caps;letter-spacing:
 
 /* knowledge map */
 .map-canvas{height:72vh;min-height:420px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);touch-action:none;cursor:grab}
+.map-canvas{position:relative}.map-tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:var(--radius);padding:.35rem .5rem;font-size:.8rem;color:var(--muted);max-width:22rem;box-shadow:0 2px 8px #0002}.map-tip strong{display:block;color:var(--text);font-size:.85rem}
 .map-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
 .map-tools input{font:inherit;font-size:.95rem;color:var(--text);background:var(--bg);border:1px solid var(--rule);border-radius:var(--radius);padding:.3rem .6rem;width:16rem}
 

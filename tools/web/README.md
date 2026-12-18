@@ -3,7 +3,7 @@
 ```
             ┌─ web            workspace: topics → sections → notes (vim keys)
 structure ──┼─ web topic/add/outline/expand/mv/rename/arrange
-            └─ web map        tree · links · suggestions · graph (private)
+            └─ web map        graph of the whole site (browser) · --tree · --links · --suggest
 content ──── share link / Cmd+C ─▶ web grab ─▶ inbox (private) ─▶ web polish (Claude) or write ─▶ web publish
              Obsidian vault ─────▶ web import (vault only read) ─▶ draft note
 ```
@@ -100,7 +100,7 @@ notes (`[[slug]]`) or ideas (plain text). Ideas are hidden on the live site and 
 | `web mv <note> <topic>` · `web mv <topic> <new>` | move; old URL becomes an alias; `[[links]]` rewritten |
 | `web rename <note> <new-slug>` | new URL, old one redirects |
 | `web arrange <topic> [--ai]` | group Unsorted items into sections (local word similarity, or Claude); shows a diff, asks first |
-| `web map [topic]` | tree; `--links` connections and orphans; `--suggest` missing links, similar notes, thin notes; `--open` local graph |
+| `web map` | the whole site as a radial graph in your browser: Home → menu sections → topics → notes → ideas, dashed curves for links between notes; hover, search (title or ID), click opens it in `web serve`. `--tree` / `--links` / `--suggest [topic]` for text views; `--no-ideas` |
 
 The `/map/` page is **private**: built only in preview (`web serve`), never on the live site.
 
@@ -116,6 +116,7 @@ The `/map/` page is **private**: built only in preview (`web serve`), never on t
 | `web new <topic>/<slug>` · `web edit [text]` · `web serve` · `web list` | write by hand · open a page · preview with drafts · everything with its ID |
 | `web cite <DOI\|arXiv:id>` · `web attach <file>` | reference → `refs.bib` · big file → GitHub release link |
 | `web check [-b]` · `web publish [slug…]` · `web doctor` | checks · check+build+commit+push · tools and paths |
+| `web hide 1 2` · `web show 1 2` | make pages private (draft, off the live site; commit + push) · public again (= `web publish`). Public pages linking to a private one show plain text there |
 
 Editor: vim (or `editor =` in the config / `$EDITOR`); `--code` opens VS Code for one run.
 

@@ -20,7 +20,7 @@ def test_commands_have_whole_hints(site):
 
 
 @pytest.mark.parametrize("cmd", ["new", "edit", "serve", "list", "grab", "polish", "translate", "cite", "add", "expand",
-                                 "attach", "check", "publish", "outline", "mv", "rename", "arrange", "map", "import", "open", "cd", "ids", "site"])
+                                 "attach", "check", "publish", "hide", "show", "outline", "mv", "rename", "arrange", "map", "import", "open", "cd", "ids", "site"])
 def test_every_option_has_a_hint(site, cmd):
     got = tab(f"web {cmd} -")
     assert got and all(got.values()), got

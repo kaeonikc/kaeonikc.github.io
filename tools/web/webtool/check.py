@@ -66,6 +66,15 @@ def check_page(pg: content.Page, slugs: dict, refs: set[str], publishing: bool =
     for s, _ in sorted(set(MDLINK_RE.findall(body))):
         if "/" not in s and "." not in s and s not in slugs:
             add("error", f"link ({s}) matches no page")
+    if publishing or not pg.draft:                         # a public page linking to a private one
+        targets = {x.strip("/") for x in WIKI_RE.findall(body)} | {x for x, _ in MDLINK_RE.findall(body)
+                                                                  if "/" not in x and "." not in x}
+        for t in sorted(targets):
+            hits = slugs.get(t) or []
+            if hits and all(h.draft for h in hits) and hits[0].key_path != pg.key_path:
+                tid = hits[0].meta.get("id", "")
+                add("warn", f"links to the private page {t!r}{f' ({tid})' if tid else ''}: plain text on the live site"
+                            f" until it is public (web show {tid or t})")
     labels = set(LABEL_RE.findall(body))
     for r in sorted(set(REF_RE.findall(body)) - labels):
         add("error", f"\\eqref{{{r}}} has no \\label{{{r}}} on this page")

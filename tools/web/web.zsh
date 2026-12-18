@@ -60,7 +60,7 @@ _web() {
       site site cv site map site serve site
       topic structure add structure outline structure expand structure mv structure rename structure arrange structure
       grab content import content polish content translate content new content edit content cite content attach content
-      list publish check publish publish publish ids publish doctor publish)
+      list publish check publish publish publish hide publish show publish ids publish doctor publish)
     local -a g_workspace g_site g_structure g_content g_publish g_other
     for line in $lines; do
       value=${line%%$'\t'*}; hint=${line#*$'\t'}; [[ $hint == $line ]] && hint=

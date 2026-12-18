@@ -140,3 +140,24 @@ def test_config_defaults_vim_and_reads_old_kb_config(tmp_path, monkeypatch):
     (tmp_path / ".config/kb/config.toml").write_text('editor = "emacs"\n')
     c = config.load()
     assert c.editor == "emacs" and c.source.endswith("kb/config.toml")
+
+
+def test_hide_and_show(gitsite):
+    from webtool import fm
+    note = gitsite / "content/notes/cosmology/friedmann/index.en.md"
+    write(gitsite / "content/blog/2026/guide/index.en.md",
+          "---\ntitle: Guide\ndate: 2026-12-01\ndraft: false\n---\nSee [[friedmann|the equations]].\n")
+    import subprocess
+    subprocess.run(["git", "add", "-A"], cwd=gitsite, check=True)
+    subprocess.run(["git", "commit", "-qm", "guide"], cwd=gitsite, check=True)
+    r = run(app, ["hide", "friedmann", "-y"])
+    assert r.exit_code == 0, r.output
+    assert fm.read(note)[0]["draft"] is True
+    assert "links to it" in r.output and "committed" in r.output
+    log = subprocess.run(["git", "log", "-1", "--format=%s"], cwd=gitsite, capture_output=True, text=True).stdout
+    assert log.startswith("hide: The Friedmann equations")
+    r = run(app, ["hide", "friedmann", "-y"])
+    assert "already private" in r.output
+    # a public page linking to a private one: a warning, not an error
+    r = run(app, ["check"])
+    assert "private page 'friedmann'" in " ".join(r.output.split()) and r.exit_code == 0, r.output

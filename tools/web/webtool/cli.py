@@ -948,48 +948,86 @@ def _map_suggest(c: config.Config, g: graph.Graph, only: Optional[str], interact
             con.print(f"            [dim]→ web expand \"{escape(a.title)}\" -T {a.topic}[/]")
 
 
-def _map_open(c: config.Config, g: graph.Graph) -> Path:
+MAP_CSS = """
+:root{--bg:#ffffff;--text:#1f2328;--muted:#5b616e;--rule:#e3e5ea;--accent:#2d5bb9;--warn:#a05a00;--danger:#b42318;--surface:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#16181d;--text:#e6e8ec;--muted:#9aa1ad;--rule:#2c3038;--accent:#7ea2ef;--warn:#e0a040;--danger:#f07167;--surface:#1f2633}}
+html,body{margin:0;height:100%;font:14px system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+#map{position:fixed;inset:0;touch-action:none;cursor:grab}
+.panel{position:fixed;top:12px;left:12px;max-width:22rem;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border:1px solid var(--rule);border-radius:8px;padding:10px 12px;backdrop-filter:blur(6px)}
+.panel h1{font-size:15px;margin:0 0 6px}.panel input{font:inherit;width:100%;box-sizing:border-box;padding:4px 8px;
+  border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--text)}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin-top:8px;font-size:12px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-top:3px}
+.map-tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;
+  padding:6px 8px;font-size:12px;color:var(--muted);max-width:22rem;box-shadow:0 2px 8px #0002}
+.map-tip strong{display:block;color:var(--text);font-size:13px;margin-bottom:2px}
+"""
+
+
+def _map_open(c: config.Config, ideas: bool = True) -> Path:
+    """Write the whole-site map (sitemap.js + data) to a private local file and return its path."""
     import html as _html
-    js = (c.site / "themes/acad/assets/js/graph.js").read_text(encoding="utf-8")
-    data = json.dumps(graph.to_json(g), ensure_ascii=False)
+    from . import sitetree
+    js = (c.site / "themes/acad/assets/js/sitemap.js").read_text(encoding="utf-8")
+    data = sitetree.map_data(c, ideas=ideas)
+    n_notes = sum(n["kind"] in ("note", "page") and n["status"] != "missing" for n in data["nodes"])
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     out = Path("~/.cache/web/map.html").expanduser()
     out.parent.mkdir(parents=True, exist_ok=True)
-    site_url = "http://localhost:1313"
-    out.write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Map · {_html.escape(c.site.name)}</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{{margin:0;height:100%;font:14px system-ui,sans-serif;background:#fff;color:#1f2328}}
-#map{{position:fixed;inset:0}}.map-ui{{position:fixed;top:12px;left:12px;background:#fffd;padding:8px 10px;border:1px solid #e3e5ea;border-radius:6px}}
-.map-ui input{{font:inherit;padding:3px 6px;width:16rem}}.legend{{font-size:12px;color:#5b616e;margin-top:6px}}</style>
-<div id="map" data-base="{site_url}"></div>
-<div class="map-ui"><input id="map-search" placeholder="search…"><div class="legend">● published · ◌ draft · ○ idea · ◆ topic — click opens the page in `web serve`</div></div>
-<script id="map-data" type="application/json">{data}</script>
+    legend = "".join(f'<span class="dot" style="{st}"></span><span>{w}</span>' for st, w in (
+        ("background:var(--text)", "Home and menu sections"),
+        ("background:var(--accent);outline:1.5px solid var(--accent);outline-offset:2px", "topic"),
+        ("background:var(--accent)", "live page"),
+        ("background:var(--warn)", "draft / preview only"),
+        ("border:1.5px solid var(--muted)", "idea (not written yet)"),
+        ("background:var(--rule)", "hidden or empty section"),
+        ("border-top:2px dashed var(--accent);border-radius:0;height:0;margin-top:7px", "link between notes")))
+    out.write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Site map · {_html.escape(c.site.parent.name)}</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>{MAP_CSS}</style>
+<div id="map" data-base="http://localhost:1313"></div>
+<div class="panel"><h1>Site map</h1>
+<input id="map-search" type="search" placeholder="search a title or an ID (12, t1, s8)…">
+<div class="legend">{legend}</div>
+<div class="legend" style="display:block">{len(data['nodes'])} nodes · {n_notes} pages · {len(data['links'])} links<br>
+drag · wheel to zoom · double-click to fit · click opens it in <code>web serve</code></div></div>
+<script id="map-data" type="application/json">{payload}</script>
 <script>{js}</script></html>""", encoding="utf-8")
     return out
 
 
-@app.command("map", short_help="Map of the site: tree, links, suggestions, graph")
-def map_cmd(topic: Optional[str] = typer.Argument(None, help="only this topic", autocompletion=complete.topics),
+@app.command("map", short_help="Graph of the whole site in the browser (--tree in the terminal)")
+def map_cmd(topic: Optional[str] = typer.Argument(None, help="only this topic (with --tree, --links, --suggest)",
+                                                  autocompletion=complete.topics),
+            tree_: bool = typer.Option(False, "--tree", "-t", help="text tree of topics and notes in the terminal"),
             links: bool = typer.Option(False, "--links", "-l", help="connections: links in/out, orphans, broken"),
             suggest: bool = typer.Option(False, "--suggest", "-s", help="local suggestions: links, related notes, gaps"),
-            open_: bool = typer.Option(False, "--open", "-o", help="interactive graph in the browser (private, incl. drafts/ideas)"),
+            no_ideas: bool = typer.Option(False, "--no-ideas", help="graph without unwritten ideas"),
+            no_browser: bool = typer.Option(False, "--no-browser", help="only write the graph file and print its path"),
+            open_: bool = typer.Option(False, "--open", "-o", hidden=True, help="(the graph is the default now)"),
             no_input: bool = typer.Option(False, "--no-input", help="with --suggest: only list, do not ask")):
-    """Overview of the site and its knowledge structure. Everything here runs locally (no AI)."""
+    """The whole site as a radial graph in your browser: Home in the centre, menu sections, topics, notes and
+    ideas around it, dashed curves for links between notes. Private: a local file, drafts and ideas included.
+    --tree, --links and --suggest give text views in the terminal. Everything runs locally (no AI)."""
     c = cfg()
     topic = _topic(c, topic)
     if topic and topic not in ol.topics(c.content):
         fail(f"no topic {topic!r}")
-    g = graph.build(c.content, c.lang)
-    if open_:
-        path = _map_open(c, g)
-        con.print(f"[green]map[/]  {path}")
-        webbrowser.open(path.as_uri())
+    if links or suggest or tree_:
+        g = graph.build(c.content, c.lang)
+        if links:
+            _map_links(g, topic)
+        elif suggest:
+            _map_suggest(c, g, topic, not no_input)
+        else:
+            _map_tree(c, g, topic)
         return
-    if links:
-        _map_links(g, topic)
-    elif suggest:
-        _map_suggest(c, g, topic, not no_input)
-    else:
-        _map_tree(c, g, topic)
+    path = _map_open(c, ideas=not no_ideas)
+    con.print(f"[green]map[/]  {path}")
+    con.print("[dim]click a page to open it in the local preview: run web serve in another terminal[/]")
+    if not no_browser:
+        webbrowser.open(path.as_uri())
 
 
 # ------------------------------------------------------------------ capture
@@ -1753,6 +1791,66 @@ def cv_(ctx: typer.Context):
     if rc == 0 and ctx.args[:1] == ["web"]:
         con.print("[dim]web site cv · web site publications show the result[/]")
     raise typer.Exit(rc)
+
+
+@app.command("hide", short_help="Make pages private (draft): off the live site")
+def hide(pages: List[str] = typer.Argument(..., help="pages to hide: IDs or slugs, e.g. 1 2", autocompletion=complete.pages),
+         yes: bool = typer.Option(False, "--yes", "-y", help="no questions"),
+         push: Optional[bool] = typer.Option(None, "--push/--no-push", help="push after committing (default from config)")):
+    """Take pages off the live site but keep them: sets `draft: true` in every language, so only `web serve`
+    shows them. Public pages that link to them show the link text without a link. `web show` brings them back."""
+    c = cfg()
+    bundles = []
+    for ref in pages:
+        b = _note_bundle(c, ref)
+        if b not in bundles:
+            bundles.append(b)
+    changed, already = [], []
+    for b in bundles:
+        files = sorted(b.glob("index.*.md"))
+        live = [f for f in files if not fm.read(f)[0].get("draft")]
+        title = str(fm.read(files[0])[0].get("title") or b.name) if files else b.name
+        (changed if live else already).append((b, title, live))
+    for b, title, _ in already:
+        con.print(f"[dim]already private[/]  {escape(title)}")
+    if not changed:
+        return
+    slugs = content.slug_index(c.content)
+    names = {b.name for b, _, _ in changed}
+    linking = sorted({rel(c, pg.path) for pg in content.pages(c.content) if not pg.draft
+                      and pg.bundle not in [b for b, _, _ in changed]
+                      and any(t.strip("/") in names for t in checks.WIKI_RE.findall(checks.strip_code(pg.body)))
+                      | any(t in names for t, _ in checks.MDLINK_RE.findall(checks.strip_code(pg.body)))})
+    for b, title, live in changed:
+        con.print(f"[bold]hide[/]  {escape(title)}  ({', '.join(f.name for f in live)})")
+    for f in linking:
+        err.print(f"[yellow]note[/]  {f} links to it: shown as plain text while it is private")
+    do_push = c.push if push is None else push
+    if not yes and not typer.confirm(f"Make {len(changed)} page(s) private, commit{' and push' if do_push else ''}?", default=False):
+        raise typer.Exit(1)
+    paths = []
+    for b, _, live in changed:
+        for f in live:
+            meta, body = fm.read(f)
+            meta["draft"] = True
+            fm.write(f, meta, body)
+        paths.append(b)
+    msg = "hide: " + ", ".join(t for _, t, _ in changed)
+    try:
+        sha = git.commit(c.site, paths, msg)
+        con.print(f"[green]committed[/]  {sha or '(nothing new)'}  {escape(msg)}")
+        if do_push and sha:
+            con.print(f"[green]{git.push(c.site)}[/]  live site updates in about a minute")
+    except git.GitError as e:
+        fail(f"{e}\nthe pages are private in your files; commit and push them yourself")
+
+
+@app.command("show", short_help="Make pages public: check, build, publish")
+def show(pages: List[str] = typer.Argument(..., help="pages to show: IDs or slugs, e.g. 1 2", autocompletion=complete.drafts),
+         yes: bool = typer.Option(False, "--yes", "-y", help="no questions (still refuses on errors)"),
+         push: Optional[bool] = typer.Option(None, "--push/--no-push", help="push after committing (default from config)")):
+    """Put private (draft) pages on the live site: the same as `web publish <IDs>`."""
+    publish(pages, yes=yes, push=push, preview=False)
 
 
 @app.command(short_help="Check that web's tools are installed")

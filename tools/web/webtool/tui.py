@@ -573,7 +573,7 @@ class WebApp(App):
     def action_map(self) -> None:
         from .cli import _map_open
         import webbrowser
-        path = _map_open(self.cfg, self.graph)
+        path = _map_open(self.cfg)
         webbrowser.open(path.as_uri())
         self.notify(f"map opened in the browser ({path})")
 

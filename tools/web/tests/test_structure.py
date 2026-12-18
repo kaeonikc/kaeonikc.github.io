@@ -110,7 +110,7 @@ def test_graph_and_suggestions(two_topics):
 
 
 def test_map_views(two_topics, tmp_path, monkeypatch):
-    r = run(app, ["map"])
+    r = run(app, ["map", "--tree"])
     assert r.exit_code == 0 and "Cosmology" in r.output and "Dark energy equation of state" in r.output
     r = run(app, ["map", "--links"])
     assert r.exit_code == 0 and "Connections" in r.output
@@ -124,8 +124,25 @@ def test_map_views(two_topics, tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
     real = two_topics.parent
     (two_topics / "themes/acad/assets/js").mkdir(parents=True)
-    (two_topics / "themes/acad/assets/js/graph.js").write_text("// graph")
-    r = run(app, ["map", "--open"])
-    assert r.exit_code == 0, r.output
+    (two_topics / "themes/acad/assets/js/sitemap.js").write_text("// sitemap")
+    opened = []
+    monkeypatch.setattr(webbrowser, "open", lambda u: opened.append(u) or True)
+    r = run(app, ["map"])                                    # the graph is the default now
+    assert r.exit_code == 0, r.output and opened
     html = (tmp_path / ".cache/web/map.html").read_text()
-    assert '"kind": "idea"' in html and "Hubble law" in html
+    assert '"kind": "idea"' in html and "Hubble law" in html and "// sitemap" in html
+    assert opened and opened[0].endswith("map.html")
+    run(app, ["map", "--no-ideas", "--no-browser"])
+    assert '"kind": "idea"' not in (tmp_path / ".cache/web/map.html").read_text()
+
+
+def test_map_data_tree_and_links(two_topics):
+    from webtool import sitetree
+    d = sitetree.map_data()
+    by = {n["id"]: n for n in d["nodes"]}
+    assert by["sec:home"]["parent"] is None
+    assert by["topic:cosmology"]["parent"].startswith("sec:")
+    note = next(n for n in d["nodes"] if n["kind"] == "note")
+    assert by[note["parent"]]["kind"] == "topic" and note["url"].startswith("/notes/")
+    assert all(l["source"] in by and l["target"] in by for l in d["links"])
+    assert any(n["kind"] == "idea" and n["ref"].startswith("p") for n in d["nodes"])

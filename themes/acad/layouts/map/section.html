@@ -1,22 +1,41 @@
 {{ define "main" }}
-{{- /* Knowledge map built at build time: topics + notes (published only on the live site) + links. */ -}}
-{{- $nodes := slice }}{{ $edges := dict }}{{ $ids := dict }}
+{{- /* Whole-site map (private: content/map is draft, so this page exists only in preview).
+   Same data shape as `web map` (tools/web/webtool/sitetree.py map_data), drawn by js/sitemap.js:
+   Home → menu sections → topics → notes/pages, plus links between notes. */ -}}
+{{- $nodes := slice (dict "id" "sec:home" "label" (i18n "home" | default "Home") "kind" "home" "status" "live" "url" "/" "ref" "" "parent" "") }}
+{{- $ids := dict "sec:home" true }}
+{{- range site.Menus.main }}
+  {{- $m := . }}
+  {{- with .Page }}
+    {{- $id := printf "sec:%s" (strings.TrimPrefix "/" .Path) }}
+    {{- $nodes = $nodes | append (dict "id" $id "label" (i18n $m.Identifier | default .LinkTitle) "kind" "section" "status" (cond (eq .RelPermalink "") "hidden" (cond .Draft "preview" "live")) "url" .RelPermalink "ref" "" "parent" "sec:home") }}
+    {{- $ids = merge $ids (dict $id true) }}
+  {{- end }}
+{{- end }}
 {{- range partial "merged-sections.html" (dict "path" "/notes") }}
   {{- $id := printf "topic:%s" (path.Base .Path) }}
-  {{- $nodes = $nodes | append (dict "id" $id "kind" "topic" "title" .Title "url" .RelPermalink "status" "published") }}
+  {{- $nodes = $nodes | append (dict "id" $id "label" .Title "kind" "topic" "status" "live" "url" .RelPermalink "ref" (string (.Params.id | default "")) "parent" "sec:notes") }}
   {{- $ids = merge $ids (dict $id true) }}
 {{- end }}
 {{- $notes := partial "merged-pages.html" (dict "path" "/notes") }}
 {{- range $notes }}
   {{- $id := strings.TrimPrefix "/" .Path }}
-  {{- $nodes = $nodes | append (dict "id" $id "kind" "note" "title" .Title "url" .RelPermalink "status" (cond .Draft "draft" "published") "langs" (slice .Language.Lang)) }}
+  {{- $parent := "sec:notes" }}
+  {{- with .CurrentSection }}{{ if ne .Path "/notes" }}{{ $parent = printf "topic:%s" (path.Base .Path) }}{{ end }}{{ end }}
+  {{- $nodes = $nodes | append (dict "id" $id "label" .Title "kind" "note" "status" (cond .Draft "draft" "live") "url" .RelPermalink "ref" (string (.Params.id | default "")) "parent" $parent) }}
   {{- $ids = merge $ids (dict $id true) }}
 {{- end }}
+{{- range slice "blog" "teaching" "projects" }}
+  {{- $sec := printf "sec:%s" . }}
+  {{- if index $ids $sec }}
+    {{- range partial "merged-pages.html" (dict "path" (printf "/%s" .)) }}
+      {{- $nodes = $nodes | append (dict "id" (strings.TrimPrefix "/" .Path) "label" .Title "kind" "page" "status" (cond .Draft "draft" "live") "url" .RelPermalink "ref" (string (.Params.id | default "")) "parent" $sec) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $edges := dict }}
 {{- range $notes }}
   {{- $src := strings.TrimPrefix "/" .Path }}
-  {{- with .CurrentSection }}{{ if ne .Path "/notes" }}
-    {{- $edges = merge $edges (dict (printf "topic:%s>%s" (path.Base .Path) $src) (dict "source" (printf "topic:%s" (path.Base .Path)) "target" $src "kind" "member")) }}
-  {{- end }}{{ end }}
   {{- $targets := slice }}
   {{- range findRESubmatch `\[\[([A-Za-z0-9][A-Za-z0-9/_-]*)` .RawContent -1 }}{{ $targets = $targets | append (index . 1) }}{{ end }}
   {{- range findRESubmatch `\]\(([a-z0-9][a-z0-9-]*)(?:#[^)]*)?\)` .RawContent -1 }}{{ $targets = $targets | append (index . 1) }}{{ end }}
@@ -24,7 +43,7 @@
     {{- with partial "find-by-slug.html" . }}
       {{- $tid := strings.TrimPrefix "/" .Path }}
       {{- if and (index $ids $tid) (ne $tid $src) }}
-        {{- $edges = merge $edges (dict (printf "%s>%s" $src $tid) (dict "source" $src "target" $tid "kind" "link")) }}
+        {{- $edges = merge $edges (dict (printf "%s>%s" $src $tid) (dict "source" $src "target" $tid)) }}
       {{- end }}
     {{- end }}
   {{- end }}
@@ -35,11 +54,11 @@
   {{ .Content }}
   <p class="map-tools"><label class="visually-hidden" for="map-search">{{ i18n "search" }}</label>
     <input id="map-search" type="search" placeholder="{{ i18n "mapSearch" }}">
-    <span class="muted">{{ i18n "mapCount" (dict "Notes" (len $notes) "Links" (len (where $links "kind" "link"))) }}</span></p>
+    <span class="muted">{{ i18n "mapCount" (dict "Notes" (len $notes) "Links" (len $links)) }}</span></p>
 </div>
 <div id="map" class="map-canvas" role="img" aria-label="{{ .Title }}"></div>
 <noscript><div class="wrap prose"><p>{{ i18n "mapNoscript" }}</p></div></noscript>
 <script id="map-data" type="application/json">{{ dict "nodes" $nodes "links" $links | jsonify | safeJS }}</script>
-{{- $js := resources.Get "js/graph.js" | minify | fingerprint }}
+{{- $js := resources.Get "js/sitemap.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{ end }}

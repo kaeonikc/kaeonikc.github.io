@@ -8,6 +8,23 @@
     {{- $c = replace $c $whole (printf `<a class="wikilink" href="%s">%s</a>%s` .RelPermalink $label $badge) }}
   {{- end }}
 {{- end }}
+{{- /* live site: [[links]] to private (draft) or missing pages become their plain text; code is left as written */ -}}
+{{- if hugo.IsProduction }}
+  {{- $out := "" }}
+  {{- range $i, $p := split $c "<code" }}
+    {{- $code := "" }}{{ $rest := $p }}
+    {{- if gt $i 0 }}
+      {{- $seg := split $p "</code>" }}
+      {{- if gt (len $seg) 1 }}
+        {{- $code = printf "<code%s</code>" (index $seg 0) }}{{ $rest = delimit (after 1 $seg) "</code>" }}
+      {{- else }}{{ $code = printf "<code%s" $p }}{{ $rest = "" }}{{ end }}
+    {{- end }}
+    {{- $rest = replaceRE `\[\[[A-Za-z0-9][A-Za-z0-9/_-]*\|([^\]\n]+)\]\]` "$1" $rest }}
+    {{- $rest = replaceRE `\[\[([A-Za-z0-9][A-Za-z0-9/_-]*)\]\]` "$1" $rest }}
+    {{- $out = printf "%s%s%s" $out $code $rest }}
+  {{- end }}
+  {{- $c = $out }}
+{{- end }}
 {{- /* keep punctuation on the same line as preceding inline math */ -}}
 {{- $c = replaceRE `(</span></span></span>)([,.;:!?)])` "${1}⁠${2}" $c }}
 {{- return ($c | safeHTML) }}
